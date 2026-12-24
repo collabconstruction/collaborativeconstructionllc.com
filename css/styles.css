@@ -5242,8 +5242,8 @@ html.lightbox-open { overflow: hidden; }
   }
 }
 
-/* Owner feedback, October 28: give the communities strip a clear blue ground. */
-.locations--atlas { background: #dceaf4; }
+/* Owner feedback, December 24: let the page show through behind the town pills. */
+.locations--atlas { background: transparent; }
 .location-atlas li,
 .location-atlas li:nth-child(3n + 2),
 .location-atlas li:nth-child(3n) { background: #edf5fb; border-color: #9bb7cb; color: var(--navy); }

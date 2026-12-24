@@ -20,6 +20,8 @@ retain direct Calendly booking.
   unchanged. All existing homepage words and form controls are preserved.
 - Retain the existing direct Calendly link. No website text, field labels or
   booking destination is rewritten.
+- Remove the light-blue background behind the scrolling towns so the page
+  background shows through. Keep the individual town pills and scrolling behavior.
 
 At 390px width, the form starts about 722px below the contact section instead of
 about 1,375px. Responsive checks at 320, 390 and 768px found no horizontal overflow;
