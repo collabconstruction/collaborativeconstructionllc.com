@@ -4508,6 +4508,20 @@ html { background: var(--bg); }
   #contact-form > .field:has(#cc-message) textarea { min-height: 64px; }
   .contact-info { padding-block: 10px; }
 }
+/* Keep the existing desktop contact strip. On smaller screens the same
+   guidance follows the form, so links and fields stay in source/focus order. */
+#contact .contact-guidance { display: none; }
+@media (max-width: 999px) {
+  #contact .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #contact .contact-info { padding: 18px; }
+  #contact .contact-info .info-list { margin: 0 0 14px; gap: 10px; }
+  #contact .contact-info .info-row { gap: 10px; align-items: center; min-height: 44px; padding: 4px 0; margin-left: 0; }
+  #contact .contact-info .ico { width: 34px; height: 34px; flex: none; }
+  #contact .contact-info .label { font-size: .66rem; line-height: 1.2; }
+  #contact .contact-info .value { font-size: .9rem; line-height: 1.3; }
+  #contact .contact-info .value--email { font-size: .8rem; }
+  #contact .contact-guidance { display: flex; padding: 24px; }
+}
 .process-section::after { display: none; }
 
 /* ADU page: the small-print paragraph under the planning checklist ("This

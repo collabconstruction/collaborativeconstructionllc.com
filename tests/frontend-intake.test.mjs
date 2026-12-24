@@ -4,10 +4,11 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 const source = fs.readFileSync(new URL('../js/main.js', import.meta.url),'utf8');
 const code = source.slice(source.indexOf('  const form = $("#contact-form");'), source.indexOf('  /* [INTAKE-HANDLER-END]'));
-function setup(responses, autoRefresh = true) {
+function setup(responses, autoRefresh = true, {context = null, hasProjectType = true} = {}) {
   const events={}, requests=[], tracked=[];
   const fields=Object.fromEntries(['name','email','message','project_type','cc_x7q2m9','cf-turnstile-response'].map(name=>[name,{name,value:name==='email'?'test@example.com':'test',disabled:false}]));
   fields.project_type.value=''; fields.cc_x7q2m9.value='';
+  if (!hasProjectType) delete fields.project_type;
   const button={textContent:'Send',disabled:false};
   const elements=[...Object.values(fields),button]; elements.namedItem=n=>fields[n];
   const status={textContent:'',className:'',append(...items){this.textContent+=items.map(i=>i.textContent||'').join('');}};
@@ -16,6 +17,7 @@ function setup(responses, autoRefresh = true) {
   const challengeStatus={textContent:""};
   class Payload {constructor(){this.data=new Map(Object.values(fields).map(f=>[f.name,f.value]));}set(k,v){this.data.set(k,v);}delete(k){this.data.delete(k);}append(k,v){this.data.set(k,v);}}
   const sandbox={window:{crypto:{randomUUID:()=>`uuid-${++ids}`},ccTrack:name=>tracked.push(name),turnstile:{isExpired:()=>expired,reset:()=>{resets++; fields["cf-turnstile-response"].value=""; if(autoRefresh) fresh();}}},Date:{now:()=>now},document:{getElementById:()=>challengeStatus,createElement:()=>({textContent:'',href:''}),createTextNode:text=>({textContent:text}),querySelector:()=>null,querySelectorAll:()=>[],readyState:'complete',addEventListener(){}},$:(selector)=>({'#contact-form':form,'.form-status':status,'button[type=submit]':button}[selector]||null),FormData:Payload,AbortController,setTimeout,clearTimeout,fetch:async(url,options)=>{requests.push(options.body.data);const next=responses.shift();if(next instanceof Error)throw next;return{ok:next.httpOk??true,json:async()=>next};}};
+  if (context) sandbox.window.ccIntakeContext={get:()=>context};
   function fresh() { expired=false; const token=`challenge-${now}-${resets}`; fields['cf-turnstile-response'].value=token; sandbox.window.ccChallengeSuccess(token); }
   vm.runInNewContext(fs.readFileSync(new URL('../js/turnstile-lifecycle.js',import.meta.url),'utf8'),sandbox);
   fresh();
@@ -92,4 +94,12 @@ test('lifecycle script registers callbacks before it loads the async provider', 
 test('double click cannot send or validate the same challenge twice',async()=>{
  const s=setup([{ok:true,stored:true,id:'saved'}]); await Promise.all([s.submit(),s.submit()]);
  assert.equal(s.requests.length,1);assert.equal(s.tracked.length,1);
+});
+test('the short homepage form carries service CTA context without adding a visible field',async()=>{
+ const s=setup([{ok:true,stored:true,id:'saved'}],true,{context:{project_type:'renovation',source_page:'/home-renovation-cape-cod/',private_field:'not-for-submission'},hasProjectType:false});
+ await s.submit();assert.equal(s.requests[0].get('project_type'),'renovation');assert.equal(s.requests[0].get('source_page'),'/home-renovation-cape-cod/');assert.equal(s.requests[0].has('private_field'),false);
+});
+test('a visitor selection on the consultation form takes precedence over the earlier service CTA',async()=>{
+ const s=setup([{ok:true,stored:true,id:'saved'}],true,{context:{project_type:'renovation'}});
+ s.fields.project_type.value='addition';await s.submit();assert.equal(s.requests[0].get('project_type'),'addition');
 });
