@@ -103,3 +103,14 @@ test('a visitor selection on the consultation form takes precedence over the ear
  const s=setup([{ok:true,stored:true,id:'saved'}],true,{context:{project_type:'renovation'}});
  s.fields.project_type.value='addition';await s.submit();assert.equal(s.requests[0].get('project_type'),'addition');
 });
+test('narrow form containers select a compact verification widget before loading the API',()=>{
+ for(const [width,expected] of [[246,'compact'],[316,undefined]]){
+  const attrs={};const widget={getBoundingClientRect:()=>({width}),setAttribute:(k,v)=>attrs[k]=v,closest:()=>null};
+  class Observer{observe(){}}
+  const sandbox={window:{turnstile:{}},location:{hash:''},IntersectionObserver:Observer,Date,
+    document:{readyState:'complete',querySelector:()=>widget,querySelectorAll:()=>[],getElementById:()=>null}};
+  sandbox.window.IntersectionObserver=Observer;
+  vm.runInNewContext(fs.readFileSync(new URL('../js/turnstile-lifecycle.js',import.meta.url),'utf8'),sandbox);
+  assert.equal(attrs['data-size'],expected);
+ }
+});

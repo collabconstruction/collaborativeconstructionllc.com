@@ -16,8 +16,11 @@ retain direct Calendly booking.
   service CTA's controlled project type on the short homepage form, while keeping
   a visitor's explicit selection on the consultation form authoritative.
 - Keep a compact contact-details card above the form on phones/tablets. Move the
-  existing noninteractive guidance below the form in source order. Desktop stays
-  unchanged. All existing homepage words and form controls are preserved.
+  existing noninteractive guidance below the form in source order. All existing
+  homepage words and form controls are preserved.
+- Give the desktop form a dedicated verification column beside the message and
+  anchor Send inquiry at the bottom right. The widget uses a light theme and
+  switches to its supported compact size in phone containers narrower than 300px.
 - Retain the existing direct Calendly link. No website text, field labels or
   booking destination is rewritten.
 - Remove the light-blue background behind the scrolling towns so the page
@@ -25,7 +28,8 @@ retain direct Calendly booking.
 
 At 390px width, the form starts about 722px below the contact section instead of
 about 1,375px. Responsive checks at 320, 390 and 768px found no horizontal overflow;
-the 1255px desktop contact layout remains unchanged. Browser checks verified all
+the desktop form now aligns verification with the message and Send inquiry at
+its bottom edge. Browser checks verified all
 three service links and keyboard activation. These are Chrome responsive checks,
 not a substitute for owner testing on a physical phone.
 
@@ -43,11 +47,12 @@ matching description when the owner approves publishing the preview:
 
 The description has not been applied to the live Calendly event during preview.
 Do not change availability, connected calendars, reminders or event duration as a
-side effect. No appointment has been booked and no inquiry has been submitted.
+side effect. No appointment or production inquiry has been submitted. One
+synthetic inquiry was saved in the isolated local database; no email was sent.
 
 ## Validation
 
-- 193 JavaScript tests passed on an exact candidate snapshot in a space-free
+- 197 JavaScript tests passed on an exact candidate snapshot in a space-free
   validation directory; 63 Python tests passed.
 - In the original checkout, 14 existing tests fail because URL pathnames retain
   `%20` for the space in the folder name. Those unrelated tests were not changed.
@@ -57,13 +62,32 @@ side effect. No appointment has been booked and no inquiry has been submitted.
   compared with the baseline and remained identical.
 - New regression checks cover submenu focus, sanitized campaign/referrer fields,
   consent and local-preview gating, consultation attribution, service-type
-  forwarding and explicit visitor selection.
+  forwarding, explicit visitor selection, local email isolation and compact
+  verification sizing.
 
-Production GA4 reporting, a controlled real inquiry's storage/inbox receipt and
-the active Cloudflare version remain to be verified with the appropriate access
-and test authorization. No production settings or bindings were changed.
-The localhost preview shows the verification-unavailable fallback; it is for
-layout/navigation review, not proof of live form delivery. No real inquiry was sent.
+Production GA4 receipt and a controlled real inquiry's storage/inbox receipt
+remain untested. Cloudflare was inspected read-only on December 24: the active
+Worker version is `76d3fb66-d5fa-4312-83b5-4dc704d94f63`; the public domain and
+workers.dev address both serve the November release. The widget allows only
+`collaborativeconstructionllc.com`, and the Worker has the expected secret binding.
+Localhost and workers.dev are not authorized widget hostnames. No production
+settings, secret values, bindings or hostname permissions were changed.
+
+## One current local proposal
+
+Run `npm run db:local` once for the synthetic local database, then `npm run preview`
+and open `http://localhost:8787/`. Stop and restart the preview after rebuilding;
+do not clean its assets directory while the server is using it.
+
+The loopback-only adapter supplies Cloudflare's official public test widget key,
+labels the browser tab “Local proposal” and disables preview caching. Its handler
+receives only local assets/data bindings, with no email transport or provider
+credentials. Sample inquiries stay on this computer. All built HTML retains the
+production key, and release verification rejects testing keys in public pages.
+
+The “Project enquiries” guidance is intentionally visible below the form below
+1000px and hidden in the compact desktop layout. This responsive behavior is
+separate from the older deployed site versus the current localhost proposal.
 
 ## Review and release
 

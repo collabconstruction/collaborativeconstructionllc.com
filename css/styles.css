@@ -4510,6 +4510,22 @@ html { background: var(--bg); }
 }
 /* Keep the existing desktop contact strip. On smaller screens the same
    guidance follows the form, so links and fields stay in source/focus order. */
+#contact .contact-fields { display: contents; }
+#contact .form-verification { min-width: 0; }
+#contact .form-verification .cf-turnstile { margin: 0; }
+#contact .form-verification #challenge-status { margin: 8px 0 0; }
+#contact .form-verification #challenge-status:empty { margin: 0; }
+@media (min-width: 1000px) {
+  #contact #contact-form { grid-template-columns: minmax(0, 1fr) 300px; gap: 12px 22px; }
+  #contact #contact-form > .form-note { grid-column: 1 / -1; grid-row: 1; }
+  #contact .contact-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 2; gap: 14px; }
+  #contact #contact-form .contact-fields .field { grid-column: auto; }
+  #contact #contact-form > .field:has(#cc-message) { grid-column: 1; grid-row: 3 / span 2; align-self: stretch; }
+  #contact #contact-form > .field:has(#cc-message) textarea { min-height: 142px; }
+  #contact #contact-form > .form-verification { grid-column: 2; grid-row: 3; margin-top: 24px; }
+  #contact #contact-form > .btn-block { grid-column: 2; grid-row: 4; align-self: end; }
+  #contact #contact-form > .form-status { grid-column: 1 / -1; grid-row: 5; }
+}
 #contact .contact-guidance { display: none; }
 @media (max-width: 999px) {
   #contact .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }

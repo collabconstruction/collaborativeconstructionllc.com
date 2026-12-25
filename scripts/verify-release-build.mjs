@@ -64,6 +64,7 @@ assert.ok(htmlFiles.length > 0, 'build produced no HTML pages');
 const seenLdIds = new Map(); // @id -> first file that defined it, to spot accidental divergence
 for (const file of htmlFiles) {
   const pageHtml = read(path.join('_site', file));
+  assert.doesNotMatch(pageHtml, /data-sitekey="[123]x0{10,}/, `Testing widget key in production build: ${file}`);
 
   // 1. Only the GBP-specific consultation landing page may opt out of organic
   //    indexing. Keep every other page indexable to guard against accidental
