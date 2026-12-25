@@ -85,9 +85,9 @@ receives only local assets/data bindings, with no email transport or provider
 credentials. Sample inquiries stay on this computer. All built HTML retains the
 production key, and release verification rejects testing keys in public pages.
 
-The “Project enquiries” guidance is intentionally visible below the form below
-1000px and hidden in the compact desktop layout. This responsive behavior is
-separate from the older deployed site versus the current localhost proposal.
+The owner requested consistent guidance on every screen: the “Project enquiries”
+box now appears below the form on desktop and phones, with the same wording and
+navy/brass styling. The separate contact-details strip above the form remains compact.
 
 ## Review and release
 
