@@ -33,3 +33,10 @@ test('blocked sessionStorage does not prevent form context', () => {
   vm.runInNewContext(code,sandbox);
   assert.equal(sandbox.window.ccIntakeContext.get().source_page,'/');
 });
+test('consultation inquiries retain their own page instead of being labeled as homepage inquiries', () => {
+  const {api}=load('https://example.com/schedule-consultation/?utm_source=google&utm_medium=organic&email=private@example.com');
+  assert.equal(api.currentPage(),'/schedule-consultation/');
+  assert.equal(api.get().source_page,'/schedule-consultation/');
+  assert.equal(api.get().first_landing_page,'/schedule-consultation/');
+  assert.ok(!JSON.stringify(api.get()).includes('private'));
+});

@@ -52,6 +52,9 @@
     const el = document.querySelector(widget);
     if (!el) return;
     const form = el.closest("form");
+    // Normal widgets need 300px. Select the supported compact variant before
+    // the API renders it on a narrow phone, rather than clipping the iframe.
+    if (el.getBoundingClientRect().width < 300) el.setAttribute("data-size", "compact");
 
     // Someone linked straight to the form, or the browser cannot tell us when
     // it approaches: render now, exactly as the old markup always did.

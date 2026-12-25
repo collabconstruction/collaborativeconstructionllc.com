@@ -231,14 +231,6 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
 
           <!-- info -->
           <div class="contact-info" data-reveal="left">
-            <p class="eyebrow">Project enquiries</p>
-            <h3>A clear starting point for your project.</h3>
-            <p class="lede">New construction, renovations, additions and construction advisory.</p>
-            <div class="contact-preparation">
-              <h4>Helpful details to include:</h4>
-              <ul><li>Your project address or town</li><li>A brief description of the work</li><li>Your preferred timeframe</li></ul>
-              <p>Plans are welcome if you have them, but you don't need a finished design to reach out.</p>
-            </div>
             <ul class="info-list">
               <li>
                 <a class="info-row" href="https://maps.google.com/?q=East+Falmouth,+MA+02536" target="_blank" rel="noopener">
@@ -281,6 +273,7 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
           <div class="form-card" data-reveal="right">
             <form id="contact-form" action="/api/contact" method="post" enctype="multipart/form-data" novalidate>
               <p class="form-note">Name, email and a short message are required. Other details are optional.</p>
+              <div class="contact-fields">
               <div class="field">
                 <label for="cc-name">Name</label>
                 <input id="cc-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="120" required aria-describedby="cc-name-error">
@@ -301,6 +294,7 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
                   <input id="cc-town" name="project_town" type="text" maxlength="100" autocomplete="address-level2">
                 </div>
               </div>
+              </div>
               <div class="field">
                 <label for="cc-message">Message</label>
                 <textarea id="cc-message" name="message" placeholder="What would you like to build or improve? Include your town and timing if known." maxlength="5000" required aria-describedby="cc-message-error"></textarea>
@@ -308,11 +302,14 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
               </div>
 
               <script src="/js/turnstile-lifecycle.js"></script>
+              <div class="form-verification">
               <div id="cc-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAFT7_DoQM-wX5k4h" data-action="contact"
+                data-theme="light"
                 data-callback="ccChallengeSuccess" data-expired-callback="ccChallengeExpired"
                 data-timeout-callback="ccChallengeTimeout" data-error-callback="ccChallengeError"
                 data-refresh-expired="auto" data-refresh-timeout="auto"></div>
               <p id="challenge-status" role="status" aria-live="polite"></p>
+              </div>
               <noscript><p>Please call <a href="tel:+15084406981">(508) 440-6981</a> or email <a href="mailto:{{ business.email }}">{{ business.email }}</a> to inquire without JavaScript.</p></noscript>
               <!-- Honeypot: hidden from people, tempting to bots. Never fill this. -->
               <div class="hp-field" hidden inert aria-hidden="true">
@@ -324,6 +321,17 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
               <button type="submit" class="btn btn-primary btn-block">Send inquiry</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
+          </div>
+
+          <div class="contact-info contact-guidance" data-reveal="left">
+            <p class="eyebrow">Project enquiries</p>
+            <h3>A clear starting point for your project.</h3>
+            <p class="lede">New construction, renovations, additions and construction advisory.</p>
+            <div class="contact-preparation">
+              <h4>Helpful details to include:</h4>
+              <ul><li>Your project address or town</li><li>A brief description of the work</li><li>Your preferred timeframe</li></ul>
+              <p>Plans are welcome if you have them, but you don't need a finished design to reach out.</p>
+            </div>
           </div>
 
         </div>

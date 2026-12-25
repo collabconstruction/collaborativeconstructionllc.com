@@ -4456,7 +4456,7 @@ html { background: var(--bg); }
     gap: 0 28px;
     padding: 14px 24px;
   }
-  .contact-info > .eyebrow, .contact-info > h3, .contact-info > .lede, .contact-info .contact-preparation { display: none; }
+  .contact-info:not(.contact-guidance) > .eyebrow, .contact-info:not(.contact-guidance) > h3, .contact-info:not(.contact-guidance) > .lede, .contact-info:not(.contact-guidance) .contact-preparation { display: none; }
   .contact-info .info-list {
     grid-column: 1;
     margin: 0;
@@ -4507,6 +4507,35 @@ html { background: var(--bg); }
   #contact-form { gap: 6px 14px; }
   #contact-form > .field:has(#cc-message) textarea { min-height: 64px; }
   .contact-info { padding-block: 10px; }
+}
+/* Keep the existing desktop contact strip. On smaller screens the same
+   guidance follows the form, so links and fields stay in source/focus order. */
+#contact .contact-fields { display: contents; }
+#contact .form-verification { min-width: 0; }
+#contact .form-verification .cf-turnstile { margin: 0; }
+#contact .form-verification #challenge-status { margin: 8px 0 0; }
+#contact .form-verification #challenge-status:empty { margin: 0; }
+@media (min-width: 1000px) {
+  #contact #contact-form { grid-template-columns: minmax(0, 1fr) 300px; gap: 12px 22px; }
+  #contact #contact-form > .form-note { grid-column: 1 / -1; grid-row: 1; }
+  #contact .contact-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 2; gap: 14px; }
+  #contact #contact-form .contact-fields .field { grid-column: auto; }
+  #contact #contact-form > .field:has(#cc-message) { grid-column: 1; grid-row: 3 / span 2; align-self: stretch; }
+  #contact #contact-form > .field:has(#cc-message) textarea { min-height: 142px; }
+  #contact #contact-form > .form-verification { grid-column: 2; grid-row: 3; margin-top: 24px; }
+  #contact #contact-form > .btn-block { grid-column: 2; grid-row: 4; align-self: end; }
+  #contact #contact-form > .form-status { grid-column: 1 / -1; grid-row: 5; }
+}
+#contact .contact-info.contact-guidance { display: flex; flex-direction: column; grid-column: 1 / -1; padding: 24px; }
+@media (max-width: 999px) {
+  #contact .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #contact .contact-info { padding: 18px; }
+  #contact .contact-info .info-list { margin: 0 0 14px; gap: 10px; }
+  #contact .contact-info .info-row { gap: 10px; align-items: center; min-height: 44px; padding: 4px 0; margin-left: 0; }
+  #contact .contact-info .ico { width: 34px; height: 34px; flex: none; }
+  #contact .contact-info .label { font-size: .66rem; line-height: 1.2; }
+  #contact .contact-info .value { font-size: .9rem; line-height: 1.3; }
+  #contact .contact-info .value--email { font-size: .8rem; }
 }
 .process-section::after { display: none; }
 
@@ -5228,8 +5257,8 @@ html.lightbox-open { overflow: hidden; }
   }
 }
 
-/* Owner feedback, October 28: give the communities strip a clear blue ground. */
-.locations--atlas { background: #dceaf4; }
+/* Owner feedback, December 24: let the page show through behind the town pills. */
+.locations--atlas { background: transparent; }
 .location-atlas li,
 .location-atlas li:nth-child(3n + 2),
 .location-atlas li:nth-child(3n) { background: #edf5fb; border-color: #9bb7cb; color: var(--navy); }
