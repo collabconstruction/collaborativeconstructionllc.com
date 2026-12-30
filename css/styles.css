@@ -5405,3 +5405,27 @@ html.lightbox-open { overflow: hidden; }
   .hero__title-line, .hero__title .gem { display: block; white-space: nowrap; }
   .hero__title .gem { animation: none; }
 }
+
+/* A heading inside a revealing box shares that box's movement and trigger;
+   its words still stagger, without a second competing translation. */
+.reveal-has-words .rw-word,
+.reveal-has-words .rw-word.is-in { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .process.is-individual .process__step.is-step-in {
+    opacity: 1; animation: processRise .5s var(--ease-out) calc(var(--stage) * .06s) both;
+  }
+  .process.is-individual .process__step.is-step-in::before {
+    animation: processLine .35s var(--ease-out) .15s both;
+  }
+}
+@media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
+  .process.is-individual .process__step.is-step-in { animation-delay: 0s; }
+  .process.is-individual .process__step.is-step-in::before { animation-name: processLineVertical; }
+}
+/* A fast fling finishes active entrances instead of piling up delayed motion.
+   These classes are permanent: scrolling back never hides finished content. */
+.reveal-instant,
+.reveal-instant .rw-word {
+  opacity: 1 !important; transform: none !important;
+  transition: none !important; animation: none !important;
+}

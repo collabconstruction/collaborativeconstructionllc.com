@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+
+const source = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+const controllerCode = source.slice(source.indexOf('  const createRevealController ='), source.indexOf('  const revealController ='));
+function element(top=100, bottom=300) {
+  const classes = new Set();
+  return {classes, classList:{add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)}, getBoundingClientRect:()=>({top,bottom})};
+}
+function setup(reduced=false, supported=true) {
+  const listeners={}, frames=[], observers=[];
+  let now=0;
+  class Observer {
+    constructor(callback,options){this.callback=callback;this.options=options;this.targets=new Set();observers.push(this);}
+    observe(el){this.targets.add(el);}
+    unobserve(el){this.targets.delete(el);}
+    enter(...els){this.callback(els.map(target=>({target,isIntersecting:true})));}
+  }
+  const window={scrollY:0,innerHeight:800,addEventListener:(name,fn)=>listeners[name]=fn};
+  if(supported) window.IntersectionObserver=Observer;
+  const context=vm.createContext({window,performance:{now:()=>now},prefersReduced:reduced,IntersectionObserver:Observer,requestAnimationFrame:fn=>frames.push(fn)});
+  vm.runInContext(controllerCode+'\nthis.controller=createRevealController();',context);
+  return {context,controller:context.controller,get observer(){return observers.at(-1);},scroll(y,time){window.scrollY=y;now=time;listeners.scroll?.();},flush(){while(frames.length)frames.shift()();},clock(time){now=time;},listeners,frames};
+}
+test('normal scrolling plays a one-time entrance and never restarts it',()=>{
+  const s=setup(),el=element();let count=0;s.controller.observe(el,()=>count++);
+  s.scroll(10,50);s.flush();s.observer.enter(el);s.observer.enter(el);
+  assert.equal(count,1);assert.equal(el.classes.has('reveal-instant'),false);assert.equal(s.observer.targets.has(el),false);
+});
+test('a fling catches visible pending content before observer delivery and finishes active entrances',()=>{
+  const s=setup(),active=element(),visible=element(),far=element(1600,1800);let seen=[];
+  for(const [el,name] of [[active,'active'],[visible,'visible'],[far,'far']])s.controller.observe(el,()=>seen.push(name));
+  s.observer.enter(active);s.scroll(600,16);s.scroll(900,20);
+  assert.equal(s.frames.length,1,'scroll work is batched into one frame');s.flush();
+  assert.deepEqual(seen,['active','visible']);assert.ok(active.classes.has('reveal-instant'));assert.ok(visible.classes.has('reveal-instant'));assert.ok(s.observer.targets.has(far));
+  s.clock(500);s.observer.enter(far);assert.deepEqual(seen,['active','visible','far']);assert.equal(far.classes.has('reveal-instant'),false,'gentle entrances resume after the fling');
+});
+test('observer-first event ordering also catches fast scrolls',()=>{
+  const s=setup(),el=element();let count=0;s.controller.observe(el,()=>count++);
+  s.scroll(700,16);s.observer.enter(el);s.flush();assert.equal(count,1);assert.ok(el.classes.has('reveal-instant'));
+});
+test('reduced motion and missing observer support show content immediately without scroll work',()=>{
+  for(const flags of [[true,true],[false,false]]){const s=setup(...flags);let shown=false;s.controller.observe(element(),()=>shown=true);assert.ok(shown);assert.equal(s.listeners.scroll,undefined);}
+});
+test('mobile process steps wait for their own visibility instead of a whole-timeline timer',()=>{
+  const s=setup(),timeline=element(),steps=[element(),element(1400,1600)];
+  Object.assign(s.context,{$:()=>timeline,$$:selector=>selector==='.process__step'?steps:[]});
+  const init=source.slice(source.indexOf('  const revealController ='),source.indexOf('  /* ----------------------------------------------------------------------\n     Drawn elements:'));
+  vm.runInContext(init,s.context);
+  assert.ok(timeline.classes.has('is-individual'));assert.ok(s.observer.targets.has(steps[0]));assert.ok(s.observer.targets.has(steps[1]));
+  s.observer.enter(steps[0]);assert.ok(steps[0].classes.has('is-step-in'));assert.equal(steps[1].classes.has('is-step-in'),false);
+});
+
+test('a heading inside a revealing box shares the box trigger rather than racing a second observer',()=>{
+  const s=setup(),owner=element(),word=element();owner.dataset={};owner.matches=()=>false;
+  const heading={parentElement:{closest:()=>owner}};
+  Object.assign(s.context,{$:()=>null,$$:selector=>selector==='[data-reveal]'?[owner]:[]});
+  const init=source.slice(source.indexOf('  const revealController ='),source.indexOf('  /* ----------------------------------------------------------------------\n     Drawn elements:'));
+  vm.runInContext(init,s.context);
+  Object.assign(s.context,{wrapped:[{el:heading,words:[word]}],show:item=>item.words.forEach(w=>w.classList.add('is-in'))});
+  const start=source.indexOf('    wrapped.forEach(item => {');
+  vm.runInContext(source.slice(start,source.indexOf('\n  }\n',start)),s.context);
+  assert.equal(s.observer.targets.size,1);assert.ok(s.observer.targets.has(owner));assert.equal(word.classes.has('is-in'),false);
+  s.observer.enter(owner);assert.ok(owner.classes.has('is-in'));assert.ok(word.classes.has('is-in'));
+});
