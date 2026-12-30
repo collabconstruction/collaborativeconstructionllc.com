@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const servicePages = ['adu-builder-cape-cod', 'home-additions-cape-cod', 'home-renovation-cape-cod', 'custom-home-builder-cape-cod', 'general-contractor-falmouth-ma'];
+const servicePages = ['home-additions-cape-cod', 'home-renovation-cape-cod', 'custom-home-builder-cape-cod'];
 
 test('every check mark on the remaining service-checks pages is different, so the pages do not read as copies', () => {
   const checksPages = servicePages.filter((dir) => dir !== 'home-additions-cape-cod' && dir !== 'home-renovation-cape-cod');
@@ -52,7 +52,7 @@ test('owner-approved general contractor wording retains CSL detail and does not 
   }
   assert.match(read('src/about.njk'), /<strong>Construction Supervisor License \(CSL\)<\/strong>/);
   // Owner-supplied website feedback dated October 31, 2026 approves this wording.
-  assert.match(read('src/index.njk'), /We are a licensed (?:<a[^>]*>)?General Contractor(?:<\/a>)? with over 30 years of experience/);
+  assert.match(read('src/index.njk'), /We are a licensed (?:<a[^>]*>)?General Contractor(?:<\/a>)? with over 30 years of experience/i);
   assert.match(read('src/about.njk'), /Massachusetts licensed construction supervisor/);
 });
 

@@ -9,6 +9,7 @@
     "clean": "rm -rf _site",
     "build": "npm run clean && eleventy",
     "serve": "eleventy --serve",
+    "preview": "npm run build && wrangler dev --config wrangler.local.jsonc --local --port 8787",
     "dev": "npm run build && wrangler dev --config wrangler.local.jsonc --local",
     "deploy": "node -e \"console.error('Do not deploy _site directly. Use: npm run release:prepare, then npm run release:deploy (see docs/DEPLOY-LIVE.md).'); process.exit(1)\"",
     "test": "node --experimental-vm-modules --test tests/*.test.mjs",

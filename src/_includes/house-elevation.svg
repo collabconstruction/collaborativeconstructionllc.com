@@ -2,18 +2,18 @@
    Decorative concept elevation, deliberately separate from completed-project photography. #}
 <svg class="house-elevation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="elevation-title elevation-desc">
 <title id="elevation-title">An original multi-gable home elevation</title>
-<desc id="elevation-desc">A custom residential concept with two prominent front gables, a central dormer, shingle detailing, a covered front porch and an attached garage. An illustration, not a completed project or construction plan.</desc>
+<desc id="elevation-desc">A custom residential concept with two prominent front gables, a central dormer, narrow cedar-shingle siding, a covered front porch and an attached garage. An illustration, not a completed project or construction plan.</desc>
 <defs>
-  <pattern id="elevation-siding" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0 10H12" class="elevation-detail"/></pattern>
-  <pattern id="elevation-shingles" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 8H24M0 16H24M12 0V8M0 8V16M24 8V16" class="elevation-detail"/></pattern>
-  <pattern id="elevation-roof" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12H24M12 0V12" class="elevation-detail"/></pattern>
-  <pattern id="elevation-stone" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0 18H40M20 0V18" class="elevation-detail"/></pattern>
+  <pattern id="elevation-siding" width="12" height="10" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 10H12" class="elevation-detail"/></pattern>
+  <pattern id="elevation-shingles" width="48" height="42" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 14H48M0 28H48M0 42H48M8 0V14M18 0V14M25 0V14M36 0V14M43 0V14M3 14V28M11 14V28M21 14V28M30 14V28M39 14V28M6 28V42M15 28V42M24 28V42M34 28V42M42 28V42" class="elevation-detail"/></pattern>
+  <pattern id="elevation-roof" width="24" height="12" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 12H24M12 0V12" class="elevation-detail"/></pattern>
+  <pattern id="elevation-stone" width="40" height="18" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 18H40M20 0V18" class="elevation-detail"/></pattern>
 </defs>
 <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
   <g class="elevation-guides"><path d="M64 592H1155M105 611V647M1120 611V647M105 632H1120M99 638L111 626M1114 638L1126 626M72 110V590M66 116H85M66 590H85"/></g>
   <!-- Rear mass and roof, behind the projecting front gables. -->
   <path class="elevation-surface" d="M165 298H920V580H165Z"/>
-  <path fill="url(#elevation-siding)" d="M165 298H920V580H165Z"/>
+  <path fill="url(#elevation-shingles)" d="M165 298H920V580H165Z"/>
   <path class="elevation-surface" d="M133 308L219 160H826L938 308Z"/>
   <path fill="url(#elevation-roof)" d="M133 308L219 160H826L938 308Z"/>
   <path class="elevation-outline" d="M133 308L219 160H826L938 308M143 313H930"/>
@@ -23,20 +23,20 @@
   <path class="elevation-detail" d="M851 163H883M851 180H883M851 197H883M851 214H883M867 146V163M860 163V180M874 180V197"/>
   <!-- Attached garage. -->
   <path class="elevation-surface" d="M893 410H1120V580H893Z"/>
-  <path fill="url(#elevation-siding)" d="M893 410H1120V580H893Z"/>
+  <path fill="url(#elevation-shingles)" d="M893 410H1120V580H893Z"/>
   <path class="elevation-surface" d="M878 410L1008 271L1138 410Z"/>
   <path fill="url(#elevation-shingles)" d="M878 410L1008 271L1138 410Z"/>
   <path class="elevation-outline" d="M865 413L1008 258L1151 413M878 416L1008 276L1138 416"/>
   <!-- Left and right projecting volumes with shingled gables. -->
   <path class="elevation-surface" d="M155 420V262L285 112L415 262V420Z"/>
   <path fill="url(#elevation-shingles)" d="M155 262L285 112L415 262V284H155Z"/>
-  <path fill="url(#elevation-siding)" d="M155 284H415V420H155Z"/>
+  <path fill="url(#elevation-shingles)" d="M155 284H415V420H155Z"/>
   <path class="elevation-outline" d="M138 268L285 94L432 268M148 273L285 110L422 273"/>
   <path class="elevation-trim" d="M162 290H408M162 295H408"/>
   <path class="elevation-accent" d="M269 182H301M265 188H305M261 194H309"/>
   <path class="elevation-surface" d="M645 420V262L775 96L905 262V420Z"/>
   <path fill="url(#elevation-shingles)" d="M645 262L775 96L905 262V284H645Z"/>
-  <path fill="url(#elevation-siding)" d="M645 284H905V420H645Z"/>
+  <path fill="url(#elevation-shingles)" d="M645 284H905V420H645Z"/>
   <path class="elevation-outline" d="M628 268L775 78L922 268M638 273L775 94L912 273"/>
   <path class="elevation-trim" d="M652 290H898M652 295H898"/>
   <path class="elevation-accent" d="M759 166H791M755 172H795M751 178H799"/>

@@ -59,8 +59,10 @@
         setOpen(false); trigger.focus();
       }
     });
-    group.addEventListener("focusout", () => {
-      if (!group.contains(document.activeElement)) setOpen(false);
+    group.addEventListener("focusout", (e) => {
+      // activeElement may still be body while focus moves to a submenu link.
+      // Closing here would hide that link before its click or Tab can finish.
+      if (!group.contains(e.relatedTarget)) setOpen(false);
     });
     document.addEventListener("click", (e) => {
       if (!group.contains(e.target)) setOpen(false);
@@ -292,7 +294,7 @@
   /* Links are extensionless ("/about"), because Cloudflare serves them that
      way and 307-redirects the ".html" form. The ".html" handling below is
      kept so any old bookmark or stray link still animates correctly. */
-  const NAV_ORDER = ["", "home-additions-cape-cod", "adu-builder-cape-cod", "home-renovation-cape-cod", "custom-home-builder-cape-cod", "construction-advisory", "gallery", "about", "general-contractor-falmouth-ma"];
+  const NAV_ORDER = ["", "home-additions-cape-cod", "home-renovation-cape-cod", "custom-home-builder-cape-cod", "construction-advisory", "gallery", "about"];
 
   const pageSlug = (pathname) => {
     let s = (pathname || "").split("#")[0].split("?")[0];
@@ -666,6 +668,9 @@
       const payload = new FormData(form);
       if (context) Object.entries(context.get()).forEach(([key, value]) => {
         if (["source_page", "first_landing_page", "referrer", "utm_source", "utm_medium", "utm_campaign"].includes(key)) payload.set(key, value);
+        // The short homepage form has no service selector. Carry the service
+        // CTA's controlled value without overwriting a visible form selection.
+        if (key === "project_type" && !type) payload.set(key, value);
       });
       payload.set("submission_id", submissionId);
       payload.delete("attachments");

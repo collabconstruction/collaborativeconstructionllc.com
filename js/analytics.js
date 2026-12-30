@@ -116,12 +116,25 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     window.gtag("js", new Date());
-    window.gtag("config", CFG.measurementId, {
+    var context = window.ccIntakeContext ? window.ccIntakeContext.get() : {};
+    var referrer = "";
+    try {
+      var referrerUrl = new URL(context.referrer || document.referrer);
+      if (/^https?:$/.test(referrerUrl.protocol)) referrer = referrerUrl.origin;
+    } catch (_) {}
+    var config = {
       send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: location.origin + (window.ccIntakeContext ? window.ccIntakeContext.currentPage() : "/"),
-      page_referrer: ""
+      page_referrer: referrer
+    };
+    // Keep URLs free of arbitrary query strings. Pass only the same bounded
+    // campaign labels retained for inquiry attribution, after consent.
+    [["utm_source", "campaign_source"], ["utm_medium", "campaign_medium"], ["utm_campaign", "campaign_name"]].forEach(function (pair) {
+      var value = context[pair[0]];
+      if (typeof value === "string" && /^[a-zA-Z][a-zA-Z0-9_-]{0,79}$/.test(value)) config[pair[1]] = value;
     });
+    window.gtag("config", CFG.measurementId, config);
     window.gtag("event", "page_view");
     var script = document.createElement("script");
     script.async = true;

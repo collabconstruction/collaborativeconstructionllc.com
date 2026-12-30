@@ -20,9 +20,9 @@ export const FACEBOOK_OLD = [
   "https://www.facebook.com/profile.php?id=61593017512930",
 ];
 /** Files that must never be published, by any route (overlay, direct build, preview). */
-export const FORBIDDEN_FILES = ["assets/img/wesleigh-behn.jpg"];
+export const FORBIDDEN_FILES = ["adu-builder-cape-cod/index.html", "adu-builder-cape-cod.html", "general-contractor-falmouth-ma/index.html", "general-contractor-falmouth-ma.html", "assets/img/wesleigh-behn.jpg"];
 
-export const PAGES = ["/", "/about/", "/gallery/", "/schedule-consultation/", "/construction-advisory/", "/adu-builder-cape-cod/", "/custom-home-builder-cape-cod/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/", "/general-contractor-falmouth-ma/"];
+export const PAGES = ["/", "/about/", "/gallery/", "/schedule-consultation/", "/construction-advisory/", "/custom-home-builder-cape-cod/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/", ];
 export const pageFile = (p) => (p.endsWith("/") ? p.slice(1) + "index.html" : p.slice(1));
 
 /** The contact form depends on these files being served. */

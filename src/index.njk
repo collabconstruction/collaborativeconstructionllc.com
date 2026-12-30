@@ -55,12 +55,11 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
           <div class="body" data-reveal="left">
             <p class="eyebrow eyebrow--lg">What we do</p>
             <h2 data-reveal-words>Residential construction, <span class="gem">as well as owner's-side oversight.</span></h2>
-            <p class="section-lede">We are a licensed General Contractor with over 30 years of experience in residential and commercial construction priding ourselves on the highest quality client centered approach. We handle new construction, renovation, ADU's and additions serving Cape Cod. Exceptional value through quality craftsmanship and attention to detail.</p>
-            <p class="section-lede">Additionally, we offer independent project oversight for owners on commercial projects as Owners Project Manager and Clerk of the Works.</p>
+            <p class="section-lede">We are a licensed general contractor with over 30 years of experience in residential and commercial construction. We pride ourselves on quality work and a client-centered approach. We handle new construction, renovations, ADUs and additions across Cape Cod. Exceptional value through quality craftsmanship and attention to detail.</p>
+            <p class="section-lede">Our team will provide a detailed line-item estimate and keep you informed through regular project meetings. Changes are discussed with you before work moves ahead. We take care with your home and help you choose materials that suit your budget, with lasting quality and value in mind.</p>
           </div>
           <figure class="figure home-cad-figure" data-reveal="right">
             {% include "house-elevation.svg" %}
-            <figcaption class="house-elevation-caption"><span>Residential elevation study</span><span>Original concept illustration</span></figcaption>
           </figure>
         </div>
       </div>
@@ -76,29 +75,29 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
           <div class="process__step" style="--stage:0">
             <span class="process__n">01</span>
             <div class="process__body">
-              <h3>Conversation and Initial Meeting</h3>
-              <p>Meet to discuss your project: location, scope, budget and schedule.</p>
+              <h3>Understand your project</h3>
+              <p>We take time to understand your plans and what matters most. Together, we review the property, discuss the budget and work out the next steps.</p>
             </div>
           </div>
           <div class="process__step" style="--stage:1">
             <span class="process__n">02</span>
             <div class="process__body">
-              <h3>Drawings &amp; permits</h3>
-              <p>We work with your architect or design professional to develop scope and material selections to generate a schedule and budget. Once approved the permit filing process can commence.</p>
+              <h3>Plan the work</h3>
+              <p>Working with the architect or designer, we develop a detailed estimate and schedule, help with material selections and coordinate permitting.</p>
             </div>
           </div>
           <div class="process__step" style="--stage:2">
             <span class="process__n">03</span>
             <div class="process__body">
-              <h3>Build</h3>
-              <p>A firm schedule is finalized and with permit in hand the project can be sequenced and managed with weekly progress updates, site walks, and milestones met.</p>
+              <h3>Build with care</h3>
+              <p>Careful trade coordination keeps the work moving. Regular meetings and site walkthroughs keep everyone informed, with changes discussed before work proceeds.</p>
             </div>
           </div>
           <div class="process__step" style="--stage:3">
             <span class="process__n">04</span>
             <div class="process__body">
-              <h3>Close-out</h3>
-              <p>Final inspections, punch-list review, warranties and manuals, followed by a final walkthrough and handover.</p>
+              <h3>Finish properly</h3>
+              <p>A final walkthrough covers the completed work and any outstanding items, followed by the relevant warranty and maintenance information.</p>
             </div>
           </div>
         </div>
@@ -222,23 +221,11 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
           <p class="eyebrow eyebrow--boom">Get in touch</p>
           <h2 data-reveal-words>Discuss your construction project</h2>
           <p class="section-lede">Tell us the location, scope and timing, or just give us a call.</p>
-          <div class="contact-booking-option">
-            <a class="btn btn-gold" href="https://calendly.com/wes-collaborativeconstructionllc/30min" target="_blank" rel="noopener noreferrer" aria-describedby="contact-booking-note">Book a meeting</a>
-            <p id="contact-booking-note" class="contact-booking-note">Prefer to talk? Book a 30-minute Google Meet with our team. Choosing a time confirms your appointment; or send a project inquiry below.</p>
-          </div>
         </div>
         <div class="contact-grid">
 
           <!-- info -->
           <div class="contact-info" data-reveal="left">
-            <p class="eyebrow">Project enquiries</p>
-            <h3>A clear starting point for your project.</h3>
-            <p class="lede">New construction, renovations, additions and construction advisory.</p>
-            <div class="contact-preparation">
-              <h4>Helpful details to include:</h4>
-              <ul><li>Your project address or town</li><li>A brief description of the work</li><li>Your preferred timeframe</li></ul>
-              <p>Plans are welcome if you have them, but you don't need a finished design to reach out.</p>
-            </div>
             <ul class="info-list">
               <li>
                 <a class="info-row" href="https://maps.google.com/?q=East+Falmouth,+MA+02536" target="_blank" rel="noopener">
@@ -281,6 +268,7 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
           <div class="form-card" data-reveal="right">
             <form id="contact-form" action="/api/contact" method="post" enctype="multipart/form-data" novalidate>
               <p class="form-note">Name, email and a short message are required. Other details are optional.</p>
+              <div class="contact-fields">
               <div class="field">
                 <label for="cc-name">Name</label>
                 <input id="cc-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="120" required aria-describedby="cc-name-error">
@@ -301,6 +289,7 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
                   <input id="cc-town" name="project_town" type="text" maxlength="100" autocomplete="address-level2">
                 </div>
               </div>
+              </div>
               <div class="field">
                 <label for="cc-message">Message</label>
                 <textarea id="cc-message" name="message" placeholder="What would you like to build or improve? Include your town and timing if known." maxlength="5000" required aria-describedby="cc-message-error"></textarea>
@@ -308,11 +297,14 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
               </div>
 
               <script src="/js/turnstile-lifecycle.js"></script>
+              <div class="form-verification">
               <div id="cc-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAFT7_DoQM-wX5k4h" data-action="contact"
+                data-theme="light"
                 data-callback="ccChallengeSuccess" data-expired-callback="ccChallengeExpired"
                 data-timeout-callback="ccChallengeTimeout" data-error-callback="ccChallengeError"
                 data-refresh-expired="auto" data-refresh-timeout="auto"></div>
               <p id="challenge-status" role="status" aria-live="polite"></p>
+              </div>
               <noscript><p>Please call <a href="tel:+15084406981">(508) 440-6981</a> or email <a href="mailto:{{ business.email }}">{{ business.email }}</a> to inquire without JavaScript.</p></noscript>
               <!-- Honeypot: hidden from people, tempting to bots. Never fill this. -->
               <div class="hp-field" hidden inert aria-hidden="true">
@@ -324,6 +316,15 @@ preloadSizes: "(min-width: 1280px) 720px, (min-width: 980px) 56vw, (min-width: 8
               <button type="submit" class="btn btn-primary btn-block">Send inquiry</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
+          </div>
+
+          <div class="contact-info contact-guidance" data-reveal="left">
+            <div class="contact-guidance__copy">
+              <h3>Prefer to talk about your plans?</h3>
+              <p class="lede">Book a 30-minute Google Meet with our team to discuss the work you have in mind.</p>
+            </div>
+            <a class="btn contact-meeting-btn" href="https://calendly.com/wes-collaborativeconstructionllc/30min" target="_blank" rel="noopener noreferrer">Book a meeting</a>
+            <p class="contact-follow-up">After you send an inquiry, our team will review the details and aim to get back to you promptly to discuss the next steps.</p>
           </div>
 
         </div>

@@ -457,3 +457,10 @@ test("agent instructions carry the deployment rules", async () => {
   for (const needle of ["docs/DEPLOY-LIVE.md", "Never deploy `_site` directly", "pushed", "merged", "deployed", "no inherent Wrangler/Cloudflare login", "specific fresh owner approval", "approved-production-deploy.yml"]) assert.ok(agents.includes(needle), needle);
   assert.ok(claude.includes("docs/DEPLOY-LIVE.md"));
 });
+
+
+test("release overlay includes every contact and analytics runtime script", async () => {
+  const src = await readFile(new URL("../scripts/build-live-overlay.mjs", import.meta.url), "utf8");
+  const files = [...src.match(/const OVERLAY = \[([\s\S]*?)\];/)[1].matchAll(/"([^"\n]+)"/g)].map(m => m[1]);
+  for (const name of ["js/main.js", "js/analytics.js", "js/intake-context.js", "js/turnstile-lifecycle.js"]) assert.ok(files.includes(name), `${name} must replace its live copy`);
+});

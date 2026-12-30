@@ -12,11 +12,11 @@ function load(url, storage = new Map(), referrer = '') {
   return {api:sandbox.window.ccIntakeContext, listeners, storage};
 }
 test('service CTA retains safe campaign context at contact', () => {
-  const first = load('https://example.com/adu-builder-cape-cod/?utm_source=google&utm_medium=organic&utm_campaign=fall_2026&email=private@example.com', new Map(), 'https://search.example/find?q=private');
+  const first = load('https://example.com/home-additions-cape-cod/?utm_source=google&utm_medium=organic&utm_campaign=fall_2026&email=private@example.com', new Map(), 'https://search.example/find?q=private');
   first.api.select('adu');
   const next = load('https://example.com/#contact', first.storage);
   assert.equal(next.api.get().project_type, 'adu');
-  assert.equal(next.api.get().source_page, '/adu-builder-cape-cod/');
+  assert.equal(next.api.get().source_page, '/home-additions-cape-cod/');
   assert.equal(next.api.get().utm_source, 'google');
   assert.equal(next.api.get().referrer, 'https://search.example');
   assert.ok(!JSON.stringify(next.api.get()).includes('private'));
@@ -32,4 +32,11 @@ test('blocked sessionStorage does not prevent form context', () => {
   const sandbox = {window:{}, URL, URLSearchParams, Date, Event, location:new URL('https://example.com/'), sessionStorage:{getItem(){throw Error();},setItem(){throw Error();}}, document:{referrer:'',addEventListener(){}}};
   vm.runInNewContext(code,sandbox);
   assert.equal(sandbox.window.ccIntakeContext.get().source_page,'/');
+});
+test('consultation inquiries retain their own page instead of being labeled as homepage inquiries', () => {
+  const {api}=load('https://example.com/schedule-consultation/?utm_source=google&utm_medium=organic&email=private@example.com');
+  assert.equal(api.currentPage(),'/schedule-consultation/');
+  assert.equal(api.get().source_page,'/schedule-consultation/');
+  assert.equal(api.get().first_landing_page,'/schedule-consultation/');
+  assert.ok(!JSON.stringify(api.get()).includes('private'));
 });
