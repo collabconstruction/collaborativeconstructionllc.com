@@ -5382,3 +5382,18 @@ html.lightbox-open { overflow: hidden; }
   #contact .contact-guidance > .contact-meeting-btn { justify-self: center; max-width: 100%; }
   #contact .contact-follow-up { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; text-align: center; overflow-wrap: break-word; }
 }
+
+/* Phone entrances move at a constant size: scaling/bouncing text makes its
+   rasterization and apparent spacing jump during a scroll. */
+@media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-motion]:not(.is-in) { transform: translate3d(0, 16px, 0); filter: none; }
+  [data-reveal][data-motion] { transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
+  [data-reveal][data-motion].is-in { transform: translate3d(0, 0, 0); filter: none; }
+  .process.is-staged:not(.is-ready) .process__step { transform: translate3d(0, 16px, 0); }
+  .process.is-ready .process__step { animation-name: processRise; animation-duration: .35s; }
+  .rw-word.is-in { transform: translate3d(0, 0, 0); }
+}
+@keyframes processRise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
