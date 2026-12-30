@@ -5368,3 +5368,17 @@ html.lightbox-open { overflow: hidden; }
   .site-header .brand-wm { white-space: nowrap; max-width: none; font-size: clamp(.735rem, calc(7.8vw - 13.2px), 1.75rem); line-height: 1.15; }
   .site-header .brand-tag { font-size: .4rem; letter-spacing: .07em; }
 }
+
+/* Center the motto under the one-line company name and stack booking cleanly. */
+@media (max-width: 600px) {
+  .site-header .brand-text { align-items: center; }
+  .site-header .brand-tag { display: block; width: 100%; text-align: center; }
+}
+@media (max-width: 759px) {
+  #contact .contact-info.contact-guidance { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 18px; }
+  #contact .contact-guidance__copy { min-width: 0; max-width: 100%; }
+  #contact .contact-guidance h3 { text-align: center; }
+  #contact .contact-guidance .lede { max-width: 100%; overflow-wrap: break-word; }
+  #contact .contact-guidance > .contact-meeting-btn { justify-self: center; max-width: 100%; }
+  #contact .contact-follow-up { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; text-align: center; overflow-wrap: break-word; }
+}

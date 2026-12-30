@@ -43,10 +43,11 @@ export default {
     // every asset, and /api/*) is untouched by this block.
     const LEGACY_REDIRECTS = new Map([
       ['/index.html', '/'],
-      ['/about', '/about/'], ['/about.html', '/about/'],
+      ['/about', '/'], ['/about.html', '/'], ['/about/', '/'], ['/about/index.html', '/'],
       ['/gallery', '/gallery/'], ['/gallery.html', '/gallery/'],
       ['/construction-advisory', '/construction-advisory/'], ['/construction-advisory.html', '/construction-advisory/'],
-      ['/adu-builder-cape-cod', '/adu-builder-cape-cod/'], ['/adu-builder-cape-cod.html', '/adu-builder-cape-cod/'],
+      ['/adu-builder-cape-cod', '/'], ['/adu-builder-cape-cod.html', '/'],
+      ['/adu-builder-cape-cod/', '/'], ['/adu-builder-cape-cod/index.html', '/'],
       ['/custom-home-builder-cape-cod', '/custom-home-builder-cape-cod/'], ['/custom-home-builder-cape-cod.html', '/custom-home-builder-cape-cod/'],
       ['/home-additions-cape-cod', '/home-additions-cape-cod/'], ['/home-additions-cape-cod.html', '/home-additions-cape-cod/'],
       ['/home-renovation-cape-cod', '/home-renovation-cape-cod/'], ['/home-renovation-cape-cod.html', '/home-renovation-cape-cod/'],

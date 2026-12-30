@@ -3,7 +3,7 @@
   "use strict";
   const KEY = "cc-intake-context-v1";
   const TTL = 30 * 60 * 1000;
-  const pages = new Set(["/", "/about/", "/gallery/", "/construction-advisory/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/", "/custom-home-builder-cape-cod/", "/schedule-consultation/"]);
+  const pages = new Set(["/", "/gallery/", "/construction-advisory/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/", "/custom-home-builder-cape-cod/", "/schedule-consultation/"]);
   const types = new Set(["general_contracting", "addition", "adu", "renovation", "custom_home", "advisory", "other"]);
   function path(value) {
     try {
