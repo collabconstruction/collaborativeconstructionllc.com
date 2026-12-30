@@ -5350,11 +5350,14 @@ html.lightbox-open { overflow: hidden; }
 #contact .contact-info.contact-guidance { flex-wrap: wrap; }
 #contact .contact-follow-up { flex: 0 0 100%; margin: 0; padding-top: 18px; border-top: 1px solid var(--brass); color: var(--paper); font: .95rem/1.65 var(--font-ui); opacity: .9; }
 
-/* Align the original elevation with the two paragraphs, rather than the heading. */
+/* Give the original wide house room, centered beside the paragraph group. */
 @media (min-width: 880px) {
   .two-col--whatwedo { grid-template-rows: auto auto auto auto; row-gap: 0; align-items: stretch; }
   .two-col--whatwedo > .body { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 4; grid-column: 1; }
-  .two-col--whatwedo > .home-cad-figure { grid-column: 2; grid-row: 3 / span 2; position: relative; min-height: 0; margin: 0; align-self: stretch; }
-  .two-col--whatwedo .house-elevation { position: absolute; inset: 0 0 28px; width: 100%; height: calc(100% - 28px); }
-  .two-col--whatwedo .house-elevation-caption { position: absolute; bottom: 0; left: 5%; right: 5%; margin: 0; padding-top: 10px; }
+  .two-col--whatwedo > .home-cad-figure { grid-column: 2; grid-row: 3 / span 2; width: 100%; max-width: none; margin: 0; align-self: center; }
+  .two-col--whatwedo .house-elevation { width: 100%; height: auto; }
+  .two-col--whatwedo .house-elevation-caption { margin: 0 5%; padding-top: 10px; }
+}
+@media (min-width: 1200px) {
+  .two-col--whatwedo > .home-cad-figure { width: calc(100% + clamp(0px, calc(50vw - 560px), 80px)); }
 }
