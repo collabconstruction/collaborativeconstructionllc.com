@@ -33,7 +33,7 @@ USER_AGENT = "CollaborativeConstructionHealthMonitor/2.0"
 SLOW_MS = 4000
 
 PAGES = [
-    "/", "/gallery/", "/schedule-consultation/", "/construction-advisory/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/",
+    "/", "/gallery/", "/schedule-consultation/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/",
     "/custom-home-builder-cape-cod/",
 ]
 FILES = ["/robots.txt", "/sitemap.xml"]
