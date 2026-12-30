@@ -5387,13 +5387,21 @@ html.lightbox-open { overflow: hidden; }
    rasterization and apparent spacing jump during a scroll. */
 @media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
   [data-reveal][data-motion]:not(.is-in) { transform: translate3d(0, 16px, 0); filter: none; }
-  [data-reveal][data-motion] { transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
+  [data-reveal][data-motion] { transition: opacity .55s var(--ease-out), transform .55s var(--ease-out); }
   [data-reveal][data-motion].is-in { transform: translate3d(0, 0, 0); filter: none; }
   .process.is-staged:not(.is-ready) .process__step { transform: translate3d(0, 16px, 0); }
-  .process.is-ready .process__step { animation-name: processRise; animation-duration: .35s; }
+  .process.is-ready .process__step { animation-name: processRise; animation-duration: .5s; }
   .rw-word.is-in { transform: translate3d(0, 0, 0); }
 }
 @keyframes processRise {
   from { opacity: 0; transform: translate3d(0, 16px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Avoid Safari rebalancing the opening headline into a temporary pyramid
+   when its normal and italic web fonts become available at different times. */
+@media (max-width: 600px) {
+  .hero__title { text-wrap: wrap; font-size: clamp(1.8rem, 9.6vw, 2.5rem); }
+  .hero__title-line, .hero__title .gem { display: block; white-space: nowrap; }
+  .hero__title .gem { animation: none; }
 }
