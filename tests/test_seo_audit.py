@@ -7,7 +7,7 @@ spec = importlib.util.spec_from_file_location('seo_audit', ROOT / 'scripts' / 's
 seo = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(seo)
 
-URL = 'https://collaborativeconstructionllc.com/about/'
+URL = 'https://collaborativeconstructionllc.com/construction-advisory/'
 
 
 def page(title='<title>Company | X</title>', canon=None, og=None, h1='<h1>Residential building. <br>Clear project coordination.</h1>',
@@ -63,15 +63,15 @@ class FactsTests(unittest.TestCase):
 class AuditRunTests(unittest.TestCase):
     def test_audit_reports_http_errors_redirects_headers_and_hash(self):
         def fake(url):
-            if url.endswith('/about/'):
+            if url.endswith('/construction-advisory/'):
                 return 200, {'x-robots-tag': 'noindex'}, page().replace(URL, url)
             if url.endswith('/gallery/'):
                 return 301, {'location': url + 'x'}, ''
             return 522, {}, ''
         report = seo.audit(fetcher=fake)
         by = {p['url'].rsplit('.com', 1)[1]: p for p in report['pages']}
-        self.assertIn('X-Robots-Tag noindex header', by['/about/']['issues'])
-        self.assertEqual(len(by['/about/']['raw_sha256']), 64)
+        self.assertIn('X-Robots-Tag noindex header', by['/construction-advisory/']['issues'])
+        self.assertEqual(len(by['/construction-advisory/']['raw_sha256']), 64)
         self.assertTrue(any('redirect' in i for i in by['/gallery/']['issues']))
         self.assertIn('HTTP 522', by['/']['issues'])
 
