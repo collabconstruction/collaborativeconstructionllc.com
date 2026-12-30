@@ -38,7 +38,7 @@ The release verifier now checks unique titles/descriptions, self-referencing can
 
 ## Validation completed
 
-- 209 JavaScript tests and 63 Python tests pass; production build and release-build verifier pass across six pages.
+- 208 JavaScript tests and 63 Python tests pass; production build and release-build verifier pass across six pages.
 - No duplicate titles/descriptions, broken local page/asset links, canonical mismatches, unexpected indexing exclusions or sitemap omissions were found in the built output.
 - At 390px, the closing heading measured 31px high both before and after reveal, with all three words on the same line. At 320px it remains one unclipped line on all three service pages and Projects.
 - Homepage and gallery were reviewed at mobile size, and the homepage at 1334px. No horizontal overflow was observed. The existing word-rise animation remains in place.

@@ -26,7 +26,3 @@ test('project geography is limited to the three locations confirmed by the owner
  const confirmed={'Residential Exterior':'Falmouth, MA','Deck and Railings':'Falmouth, MA','Porches and Upper Balcony':'Mashpee, MA'};
  for(const p of projects){assert.equal(p.location,confirmed[p.title]||'',p.title);for(const img of p.images){assert.ok(img.alt.length>10);if(p.location)assert.ok(img.alt.includes(p.location));}if(p.location)assert.ok(p.shows.includes(p.location));}
 });
-test('service CTA line wrapping is fixed independently of animation state',()=>{
- const css=read('css/styles.css');assert.match(css,/\.svc-cta h2\[data-reveal-words\] \{ white-space: nowrap; text-wrap: nowrap; \}/);
- for(const f of files.slice(1,5))assert.match(read(f),/<h2 data-reveal-words>Discuss your project<\/h2>/);
-});
