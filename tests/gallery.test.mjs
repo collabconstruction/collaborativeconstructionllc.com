@@ -77,7 +77,7 @@ test('groups are compact: tight gaps, short cards, Commercial set apart by space
   assert.match(css, /\.page-gallery \.about-page-hero \{ padding-block: 30px 20px; \}/);
 });
 
-test('the built gallery lists the types in order and prints no town names', async () => {
+test('the built gallery preserves grouping and prints only owner-confirmed towns', async () => {
   const { execFileSync } = await import('node:child_process');
   const out = fs.mkdtempSync(new URL('../', import.meta.url).pathname.replace(/\/$/, '') + '/.gallery-test-');
   try {
@@ -86,7 +86,8 @@ test('the built gallery lists the types in order and prints no town names', asyn
     const main = html.slice(html.indexOf('class="gallery-stage'), html.indexOf('svc-cta'));
     const headings = [...main.matchAll(/<h2 id="[a-z-]+-heading">([^<]+)<\/h2>/g)].map(m => m[1]);
     assert.deepEqual(headings, ['Custom homes', 'Kitchen remodels', 'Bath remodels', 'Pool projects', 'Decks and railings', 'Commercial projects']);
-    for (const town of ['Belmont', 'Carlisle', 'Falmouth', 'Rockland', 'Dudley', 'Hingham', 'New Seabury', 'Monomoscoy']) assert.ok(!main.includes(town), `${town} appears in the gallery`);
+    for (const town of ['Belmont', 'Carlisle', 'Concord', 'Rockland', 'Dudley', 'Hingham', 'New Seabury', 'Monomoscoy']) assert.ok(!main.includes(town), `${town} appears without owner confirmation`);
+    for (const town of ['Falmouth, MA', 'Mashpee, MA']) assert.ok(main.includes(town), `${town} should describe the confirmed project`);
     assert.equal((main.match(/<figure class="gallery-card[^"]*">/g) || []).length, projects.length, 'every project is shown exactly once');
     assert.ok(!main.includes('AI-Generated'), 'no AI-generated content badge is rendered in the built page');
   } finally { fs.rmSync(out, { recursive: true, force: true }); }
@@ -114,7 +115,7 @@ test('the arrows are plain: a translucent round control, a short fade only, no z
 
 test('the page is called Projects, in the heading, the title, the breadcrumb and the structured data name', () => {
   assert.match(page, /<h1>Projects<\/h1>/);
-  assert.match(page, /title: "Projects \| Collaborative Construction, LLC"/);
+  assert.match(page, /title: "Projects \| Collaborative Construction, Cape Cod"/);
   assert.match(page, /breadcrumbName: "Projects"/);
   assert.match(page, /schemaName: "Projects"/);
   assert.ok(!/<h1>Gallery/.test(page) && !/title: "Gallery/.test(page));

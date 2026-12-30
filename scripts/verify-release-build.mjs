@@ -61,6 +61,9 @@ for (const block of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
 const htmlFiles = files.filter(f => f.endsWith('.html'));
 assert.ok(htmlFiles.length > 0, 'build produced no HTML pages');
 
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+const indexableCanonicals = new Set();
 const seenLdIds = new Map(); // @id -> first file that defined it, to spot accidental divergence
 for (const file of htmlFiles) {
   const pageHtml = read(path.join('_site', file));
@@ -89,6 +92,16 @@ for (const file of htmlFiles) {
   //    verified by the duplicate-title check below).
   assert.match(pageHtml, /<title>[^<]{5,}<\/title>/, `missing/short <title> on ${file}`);
   assert.match(pageHtml, /<meta name="description" content="[^"]{20,}"/, `missing/short meta description on ${file}`);
+
+  const titleText = pageHtml.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+  const descriptionText = pageHtml.match(/<meta name="description" content="([^"]+)"/)?.[1].trim();
+  for (const [label, value, seen] of [["title", titleText, seenTitles], ["description", descriptionText, seenDescriptions]]) {
+    assert.ok(!seen.has(value), `duplicate ${label} on ${file} and ${seen.get(value)}`);
+    seen.set(value, file);
+  }
+  const expectedPath = file === 'index.html' ? '/' : '/' + file.replace(/index\.html$/, '');
+  assert.equal(new URL(canonicalHref).pathname, expectedPath, `canonical points at another page: ${file}`);
+  if (!noindex.test(pageHtml)) indexableCanonicals.add(canonicalHref);
 
   // 3b. One meaningful H1 in the server HTML (not added by JavaScript), text
   //     extracted with spaces kept, and the Open Graph tags crawlers and social
@@ -133,6 +146,8 @@ for (const file of htmlFiles) {
     }
   }
 }
+
+assert.deepEqual(new Set(sitemapLocs), indexableCanonicals, 'sitemap must contain every indexable page and no retired/noindex pages');
 
 // 5. No fabricated review/rating markup anywhere in the build (explicit
 //    constraint: this business has zero verified reviews as of this sprint).
