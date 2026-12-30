@@ -5312,28 +5312,34 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 600px) { #contact .contact-booking-option { flex-direction: column; gap: 10px; } #contact .contact-booking-note { text-align: center; } }
 
 /* Owner review: readable phone branding and a quiet close to the process. */
-.home-project-care { max-width: 790px; margin: 36px auto 0; padding: 24px 0 0; border-top: 1px solid var(--line); color: var(--body); font: 1.05rem/1.8 var(--font-ui); text-align: center; }
 @media (max-width: 600px) {
   .site-header .brand-text { min-width: 0; width: clamp(112px, calc(100vw - 210px), 180px); }
   .site-header .brand-wm { display: block; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 4.8vw, 1.35rem); line-height: 1.12; }
   .site-header .brand-tag { font-size: .43rem; letter-spacing: .08em; }
-  .home-project-care { margin-top: 26px; font-size: 1rem; text-align: left; }
 }
 
 /* A compact inquiry reminder and a stronger workmanship statement. */
 #contact .contact-info.contact-guidance { padding: 22px 28px; gap: 10px; }
 #contact .contact-guidance h3 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.65rem); }
 #contact .contact-guidance > .lede { margin: 0 auto; max-width: 760px; font: 1rem/1.65 var(--font-ui); }
-.home-project-care { max-width: 940px; padding: 30px 38px; border: 1px solid var(--line); border-left: 3px solid var(--brass); background: var(--white); color: var(--navy); font: clamp(1.25rem, 2vw, 1.65rem)/1.65 var(--font-display); text-align: left; }
 @media (max-width: 600px) {
-  .home-project-care { padding: 24px; font-size: 1.3rem; }
   #contact .contact-info.contact-guidance { padding: 20px; }
 }
 
 /* Navy and brass review: a statement panel and compact, ornamental guidance. */
-.home-project-care { background: var(--navy); color: var(--paper); border-color: var(--brass); border-left-width: 3px; box-shadow: 0 8px 24px rgba(20,35,57,.08); }
 #contact .contact-info.contact-guidance { position: relative; padding: 24px 30px; gap: 10px; border: 1px solid var(--brass); }
 #contact .contact-guidance__ornament { display: block; color: var(--brass); font-size: 1.5rem; line-height: 1; }
 #contact .contact-guidance h3 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); color: var(--paper); }
 #contact .contact-guidance > .lede { max-width: 720px; color: var(--paper); opacity: .9; }
 @media (max-width: 600px) { #contact .contact-info.contact-guidance { padding: 22px; } }
+
+/* Close with a direct invitation and one clear contact action. */
+#contact .contact-info.contact-guidance { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 36px; text-align: left; }
+#contact .contact-guidance__copy { max-width: 720px; }
+#contact .contact-guidance h3 { margin: 0 0 10px; text-align: left; }
+#contact .contact-guidance .lede { margin: 0; font: 1rem/1.65 var(--font-ui); color: var(--paper); }
+#contact .contact-guidance > .btn { flex-shrink: 0; }
+.gallery-commercial-intro { max-width: 760px; margin: 0 auto 28px; text-align: center; color: var(--body); font: 1rem/1.7 var(--font-ui); }
+@media (max-width: 759px) {
+  #contact .contact-info.contact-guidance { flex-direction: column; align-items: flex-start; padding: 24px; gap: 18px; }
+}
