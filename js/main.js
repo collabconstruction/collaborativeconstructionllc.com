@@ -152,62 +152,25 @@
      dividers. One vocabulary, so a new component only has to pick the right
      attribute to join in.
   ---------------------------------------------------------------------- */
-  // One trigger owns each entrance, including words inside a moving box.
-  // A fling should never leave the visitor waiting for hidden content to catch up.
+  // One trigger owns each entrance. Scroll speed never cancels an animation:
+  // once started, CSS carries it smoothly to its final position.
   const createRevealController = () => {
     const pending = new Map();
-    const active = new Map();
-    const supported = !prefersReduced && "IntersectionObserver" in window;
-    if (!supported) return { observe: (el, show) => show() };
-    const LOOKAHEAD = 64;
-    const FAST_SPEED = 1.6; // pixels per millisecond, independent of refresh rate
-    const FAST_HOLD = 180;
-    const ACTIVE_TIME = 900;
-    let lastY = window.scrollY;
-    let lastTime = performance.now();
-    let fastUntil = 0;
-    let queued = false;
-    const sampleScroll = () => {
-      const now = performance.now();
-      const distance = Math.abs(window.scrollY - lastY);
-      if (distance / Math.max(1, now - lastTime) > FAST_SPEED) fastUntil = now + FAST_HOLD;
-      lastY = window.scrollY;
-      lastTime = now;
-      return now < fastUntil;
-    };
-    const finish = (el, instant) => {
-      const show = pending.get(el);
-      if (!show) return;
-      pending.delete(el);
-      observer.unobserve(el);
-      if (instant) el.classList.add("reveal-instant");
-      show();
-      if (!instant) active.set(el, performance.now());
-    };
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      return { observe: (el, show) => show() };
+    }
     const observer = new IntersectionObserver(entries => {
-      const instant = sampleScroll();
-      entries.forEach(entry => { if (entry.isIntersecting) finish(entry.target, instant); });
-    }, { threshold: 0, rootMargin: `0px 0px ${LOOKAHEAD}px 0px` });
-    window.addEventListener("scroll", () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        const fast = sampleScroll();
-        const now = performance.now();
-        // Read geometry together before changing classes; also catch large jumps
-        // whose observer notification has not been delivered yet.
-        const visible = fast ? [...pending.keys()].filter(el => {
-          const rect = el.getBoundingClientRect();
-          return rect.bottom > 0 && rect.top < window.innerHeight + LOOKAHEAD;
-        }) : [];
-        active.forEach((started, el) => {
-          if (now - started > ACTIVE_TIME) active.delete(el);
-          else if (fast) { el.classList.add("reveal-instant"); active.delete(el); }
-        });
-        visible.forEach(el => finish(el, true));
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const show = pending.get(entry.target);
+        if (!show) return;
+        pending.delete(entry.target);
+        observer.unobserve(entry.target);
+        show();
       });
-    }, { passive: true });
+    // Begin just inside the viewport so the entrance remains visible, including
+    // during a quick scroll. There is no velocity switch or mid-flight reset.
+    }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
     return { observe: (el, show) => { pending.set(el, show); observer.observe(el); } };
   };
   const revealController = createRevealController();
@@ -226,7 +189,9 @@
   $$(".company-brand, .company-overview__copy").forEach(el => el.setAttribute("data-reveal", ""));
   const revealEls = $$("[data-reveal]");
   revealEls.forEach((el, index) => {
-    el.dataset.motion = el.matches(".project, .service-card") ? "settle"
+    const direction = el.getAttribute("data-reveal");
+    el.dataset.motion = direction === "left" || direction === "right" ? direction
+      : el.matches(".project, .service-card") ? "settle"
       : el.matches(".company-brand, figure, .figure") ? "soften"
       : index % 2 ? "right" : "left";
     revealController.observe(el, () => {

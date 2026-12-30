@@ -5383,14 +5383,18 @@ html.lightbox-open { overflow: hidden; }
   #contact .contact-follow-up { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; text-align: center; overflow-wrap: break-word; }
 }
 
-/* Phone entrances move at a constant size: scaling/bouncing text makes its
-   rasterization and apparent spacing jump during a scroll. */
-@media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
-  [data-reveal][data-motion]:not(.is-in) { transform: translate3d(0, 16px, 0); filter: none; }
-  [data-reveal][data-motion] { transition: opacity .55s var(--ease-out), transform .55s var(--ease-out); }
+/* Keep motion visible and continuous: translation/fade only, at a constant
+   size, with the same compositing transform at the start and finish. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-motion] {
+    transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+    filter: none;
+  }
+  [data-reveal][data-motion]:not(.is-in) { transform: translate3d(0, 18px, 0); }
+  [data-reveal][data-motion="left"]:not(.is-in) { transform: translate3d(-18px, 0, 0); }
+  [data-reveal][data-motion="right"]:not(.is-in) { transform: translate3d(18px, 0, 0); }
   [data-reveal][data-motion].is-in { transform: translate3d(0, 0, 0); filter: none; }
-  .process.is-staged:not(.is-ready) .process__step { transform: translate3d(0, 16px, 0); }
-  .process.is-ready .process__step { animation-name: processRise; animation-duration: .5s; }
+  .rw-word { transition: opacity .45s cubic-bezier(.22,.61,.36,1), transform .45s cubic-bezier(.22,.61,.36,1); transition-delay: var(--w-delay, 0s); }
   .rw-word.is-in { transform: translate3d(0, 0, 0); }
 }
 @keyframes processRise {
@@ -5406,10 +5410,20 @@ html.lightbox-open { overflow: hidden; }
   .hero__title .gem { animation: none; }
 }
 
-/* A heading inside a revealing box shares that box's movement and trigger;
-   its words still stagger, without a second competing translation. */
-.reveal-has-words .rw-word,
-.reveal-has-words .rw-word.is-in { transform: none; }
+/* Words rise individually. Their wrapper stays still so it cannot add a
+   second translation; sibling paragraphs/buttons keep their own gentle slide. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].reveal-has-words {
+    opacity: 1; transform: none !important; transition: none; will-change: auto;
+  }
+  .reveal-has-words > :not([data-reveal-words]):not(.rule) {
+    opacity: 0; transform: translate3d(0, 14px, 0);
+    transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal-has-words[data-motion="left"] > :not([data-reveal-words]):not(.rule) { transform: translate3d(-18px, 0, 0); }
+  .reveal-has-words[data-motion="right"] > :not([data-reveal-words]):not(.rule) { transform: translate3d(18px, 0, 0); }
+  .reveal-has-words.is-in > :not([data-reveal-words]):not(.rule) { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .process.is-individual .process__step.is-step-in {
     opacity: 1; animation: processRise .5s var(--ease-out) calc(var(--stage) * .06s) both;
@@ -5421,11 +5435,4 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
   .process.is-individual .process__step.is-step-in { animation-delay: 0s; }
   .process.is-individual .process__step.is-step-in::before { animation-name: processLineVertical; }
-}
-/* A fast fling finishes active entrances instead of piling up delayed motion.
-   These classes are permanent: scrolling back never hides finished content. */
-.reveal-instant,
-.reveal-instant .rw-word {
-  opacity: 1 !important; transform: none !important;
-  transition: none !important; animation: none !important;
 }

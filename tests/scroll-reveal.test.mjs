@@ -7,7 +7,7 @@ const source = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8'
 const controllerCode = source.slice(source.indexOf('  const createRevealController ='), source.indexOf('  const revealController ='));
 function element(top=100, bottom=300) {
   const classes = new Set();
-  return {classes, classList:{add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)}, getBoundingClientRect:()=>({top,bottom})};
+  return {classes, getAttribute:()=>null, classList:{add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)}, getBoundingClientRect:()=>({top,bottom})};
 }
 function setup(reduced=false, supported=true) {
   const listeners={}, frames=[], observers=[];
@@ -29,17 +29,22 @@ test('normal scrolling plays a one-time entrance and never restarts it',()=>{
   s.scroll(10,50);s.flush();s.observer.enter(el);s.observer.enter(el);
   assert.equal(count,1);assert.equal(el.classes.has('reveal-instant'),false);assert.equal(s.observer.targets.has(el),false);
 });
-test('a fling catches visible pending content before observer delivery and finishes active entrances',()=>{
+test('a fast fling does not cancel active entrances or bypass the next entrance',()=>{
   const s=setup(),active=element(),visible=element(),far=element(1600,1800);let seen=[];
-  for(const [el,name] of [[active,'active'],[visible,'visible'],[far,'far']])s.controller.observe(el,()=>seen.push(name));
-  s.observer.enter(active);s.scroll(600,16);s.scroll(900,20);
-  assert.equal(s.frames.length,1,'scroll work is batched into one frame');s.flush();
-  assert.deepEqual(seen,['active','visible']);assert.ok(active.classes.has('reveal-instant'));assert.ok(visible.classes.has('reveal-instant'));assert.ok(s.observer.targets.has(far));
-  s.clock(500);s.observer.enter(far);assert.deepEqual(seen,['active','visible','far']);assert.equal(far.classes.has('reveal-instant'),false,'gentle entrances resume after the fling');
+  for(const [el,name] of [[active,'active'],[visible,'visible'],[far,'far']])s.controller.observe(el,()=>{seen.push(name);el.classList.add('is-in');});
+  s.observer.enter(active);s.scroll(600,16);s.scroll(900,20);s.flush();
+  assert.deepEqual(seen,['active']);assert.ok(active.classes.has('is-in'));
+  assert.equal(active.classes.has('reveal-instant'),false);assert.equal(visible.classes.has('reveal-instant'),false);
+  s.observer.enter(visible);assert.deepEqual(seen,['active','visible']);assert.ok(s.observer.targets.has(far));
+  assert.equal(s.frames.length,0,'scrolling never schedules a reset of an active animation');
 });
-test('observer-first event ordering also catches fast scrolls',()=>{
-  const s=setup(),el=element();let count=0;s.controller.observe(el,()=>count++);
-  s.scroll(700,16);s.observer.enter(el);s.flush();assert.equal(count,1);assert.ok(el.classes.has('reveal-instant'));
+test('scroll speed and observer event ordering do not change the entrance state',()=>{
+  for(const before of [true,false]){
+    const s=setup(),el=element();let count=0;s.controller.observe(el,()=>count++);
+    if(before)s.scroll(700,16);s.observer.enter(el);if(!before)s.scroll(700,16);s.flush();
+    assert.equal(count,1);assert.equal(el.classes.has('reveal-instant'),false);
+    assert.equal(s.listeners.scroll,undefined,'entrances have no velocity cutoff');
+  }
 });
 test('reduced motion and missing observer support show content immediately without scroll work',()=>{
   for(const flags of [[true,true],[false,false]]){const s=setup(...flags);let shown=false;s.controller.observe(element(),()=>shown=true);assert.ok(shown);assert.equal(s.listeners.scroll,undefined);}
