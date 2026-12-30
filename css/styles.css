@@ -5305,11 +5305,6 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* Homepage: direct consultation booking alongside the existing inquiry form. */
-#contact .contact-booking-option { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 24px auto 0; }
-#contact .contact-booking-option .btn { flex-shrink: 0; }
-#contact .contact-booking-note { margin: 0; max-width: 560px; font-family: var(--font-ui); font-size: 1rem; font-weight: 400; line-height: 1.65; text-align: center; color: var(--muted); }
-#contact .contact-booking-option .btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
-@media (max-width: 600px) { #contact .contact-booking-option { flex-direction: column; gap: 10px; } #contact .contact-booking-note { text-align: center; } }
 
 /* Owner review: readable phone branding and a quiet close to the process. */
 @media (max-width: 600px) {
@@ -5343,3 +5338,9 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 759px) {
   #contact .contact-info.contact-guidance { flex-direction: column; align-items: flex-start; padding: 24px; gap: 18px; }
 }
+
+/* One meeting invitation below the form, with a clearly bounded action. */
+#contact .contact-guidance > .contact-meeting-btn { background: #101b30; color: var(--paper); border: 1px solid var(--brass); padding: 14px 24px; text-decoration: none; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+#contact .contact-guidance > .contact-meeting-btn:hover { background: #293d5b; color: var(--paper); }
+#contact .contact-guidance > .contact-meeting-btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+.gallery-commercial-intro { max-width: 620px; margin: 0 0 28px; padding: 20px 24px; background: var(--navy); color: var(--paper); border-left: 3px solid var(--brass); text-align: left; font: 1rem/1.65 var(--font-ui); }
