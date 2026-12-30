@@ -106,3 +106,13 @@ draft PR is not a production deployment.
 - Replace the Additions deck gallery with three Residential Exterior photographs.
 - Retire the General Contractor Falmouth page and its footer link. The local canonical URL returns 404; legacy aliases continue to canonicalize to that unavailable URL. Remove it from current health/release page lists and structured-data fixtures. The overlay explicitly removes any crawled live copy, and release verification forbids the retired HTML files.
 - Full suite: 197 passing tests in the space-free validation checkout. Build and release verifier pass across nine pages. Desktop and 390px browser layout checked. Production remains unchanged pending release approval.
+
+## Inquiry follow-up and ADU retirement
+
+The booking panel now explains that the team reviews inquiries and aims to reply promptly, without an unsupported response-time guarantee. Homepage grammar and Custom Homes bullet capitalization/FAQ repetition are corrected. The standalone ADU page is retired, removed from current release/health lists and structured-data fixtures, and explicitly excluded from the live overlay. The canonical local URL returns 404. ADUs remain a service within Additions.
+
+Calendly event-description correction is authorized but blocked on company sign-in. No availability was altered. Suggested direct-booking description:
+
+“Book a 30-minute Google Meet with Collaborative Construction, LLC to discuss your project scope, location, timing and next steps. Choosing a time confirms your appointment. This is an introductory conversation, not an on-site visit or a construction estimate. Please include a brief project description when booking.”
+
+Do not launch direct-booking advertising until the old invitation-only description has been replaced and verified on the public event page.

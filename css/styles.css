@@ -5346,3 +5346,6 @@ html.lightbox-open { overflow: hidden; }
 .gallery-commercial-intro { max-width: 620px; margin: 0 0 28px; padding: 20px 24px; background: var(--navy); color: var(--paper); border-left: 3px solid var(--brass); text-align: left; font: 1rem/1.65 var(--font-ui); }
 
 #contact .contact-guidance > .contact-meeting-btn { padding: 17px 29px; font-size: 1.1rem; min-height: 58px; }
+
+#contact .contact-info.contact-guidance { flex-wrap: wrap; }
+#contact .contact-follow-up { flex: 0 0 100%; margin: 0; padding-top: 18px; border-top: 1px solid var(--brass); color: var(--paper); font: .95rem/1.65 var(--font-ui); opacity: .9; }

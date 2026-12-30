@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const servicePages = [
-  'adu-builder-cape-cod',
   'custom-home-builder-cape-cod',
   'home-additions-cape-cod',
   'home-renovation-cape-cod',

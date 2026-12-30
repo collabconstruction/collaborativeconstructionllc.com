@@ -12,11 +12,11 @@ function load(url, storage = new Map(), referrer = '') {
   return {api:sandbox.window.ccIntakeContext, listeners, storage};
 }
 test('service CTA retains safe campaign context at contact', () => {
-  const first = load('https://example.com/adu-builder-cape-cod/?utm_source=google&utm_medium=organic&utm_campaign=fall_2026&email=private@example.com', new Map(), 'https://search.example/find?q=private');
+  const first = load('https://example.com/home-additions-cape-cod/?utm_source=google&utm_medium=organic&utm_campaign=fall_2026&email=private@example.com', new Map(), 'https://search.example/find?q=private');
   first.api.select('adu');
   const next = load('https://example.com/#contact', first.storage);
   assert.equal(next.api.get().project_type, 'adu');
-  assert.equal(next.api.get().source_page, '/adu-builder-cape-cod/');
+  assert.equal(next.api.get().source_page, '/home-additions-cape-cod/');
   assert.equal(next.api.get().utm_source, 'google');
   assert.equal(next.api.get().referrer, 'https://search.example');
   assert.ok(!JSON.stringify(next.api.get()).includes('private'));

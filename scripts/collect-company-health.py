@@ -64,13 +64,13 @@ def gsc():
     endpoint='https://www.googleapis.com/webmasters/v3/sites/'+urllib.parse.quote('sc-domain:collaborativeconstructionllc.com',safe='')+'/searchAnalytics/query'
     def query(a,b,dims):return request(endpoint,{'startDate':a.isoformat(),'endDate':b.isoformat(),'dimensions':dims,'type':'web','dataState':'final','rowLimit':100},token)
     jobs={'totals':lambda:query(start,end,[]),'prior_totals':lambda:query(start-dt.timedelta(days=28),end-dt.timedelta(days=28),[]),'pages':lambda:query(start,end,['page']),'queries':lambda:query(start,end,['query']),'devices':lambda:query(start,end,['device']),'daily':lambda:query(start,end,['date']),'sitemaps':lambda:request(endpoint.replace('/searchAnalytics/query','/sitemaps'),token=token)}
-    for route in ('/','/adu-builder-cape-cod/'):
+    for route in ('/',):
         jobs['inspection:'+route]=lambda route=route:request('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{'inspectionUrl':'https://collaborativeconstructionllc.com'+route,'siteUrl':'sc-domain:collaborativeconstructionllc.com','languageCode':'en-US'},token)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:results=dict(zip(jobs,pool.map(lambda f:f(),jobs.values())))
     return {'property':'sc-domain:collaborativeconstructionllc.com','timezone':'America/Los_Angeles','start':start.isoformat(),'end':end.isoformat(),'dimensional_limit':100,'note':'Top rows are not guaranteed complete; keep totals independent.',**results}
 
 def public():
-    paths=['/','/robots.txt','/sitemap.xml','/schedule-consultation/','/home-additions-cape-cod/','/adu-builder-cape-cod/','/construction-advisory/']
+    paths=['/','/robots.txt','/sitemap.xml','/schedule-consultation/','/home-additions-cape-cod/','/construction-advisory/']
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:return dict(zip(paths,pool.map(lambda p:request('https://collaborativeconstructionllc.com'+p),paths)))
 
 if __name__=='__main__':
