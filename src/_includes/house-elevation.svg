@@ -2,10 +2,10 @@
    Decorative concept elevation, deliberately separate from completed-project photography. #}
 <svg class="house-elevation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="elevation-title elevation-desc">
 <title id="elevation-title">An original multi-gable home elevation</title>
-<desc id="elevation-desc">A custom residential concept with two prominent front gables, a central dormer, shingle siding, a covered front porch and an attached garage. An illustration, not a completed project or construction plan.</desc>
+<desc id="elevation-desc">A custom residential concept with two prominent front gables, a central dormer, narrow cedar-shingle siding, a covered front porch and an attached garage. An illustration, not a completed project or construction plan.</desc>
 <defs>
   <pattern id="elevation-siding" width="12" height="10" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 10H12" class="elevation-detail"/></pattern>
-  <pattern id="elevation-shingles" width="24" height="16" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 8H24M0 16H24M12 0V8M0 8V16M24 8V16" class="elevation-detail"/></pattern>
+  <pattern id="elevation-shingles" width="48" height="42" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 14H48M0 28H48M0 42H48M8 0V14M18 0V14M25 0V14M36 0V14M43 0V14M3 14V28M11 14V28M21 14V28M30 14V28M39 14V28M6 28V42M15 28V42M24 28V42M34 28V42M42 28V42" class="elevation-detail"/></pattern>
   <pattern id="elevation-roof" width="24" height="12" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 12H24M12 0V12" class="elevation-detail"/></pattern>
   <pattern id="elevation-stone" width="40" height="18" patternUnits="userSpaceOnUse"><path fill="none" stroke="currentColor" d="M0 18H40M20 0V18" class="elevation-detail"/></pattern>
 </defs>

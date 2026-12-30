@@ -5278,10 +5278,8 @@ html.lightbox-open { overflow: hidden; }
 .house-elevation .elevation-guides path { stroke-width: .8; }
 .house-elevation .elevation-accent { stroke: var(--brass-700); stroke-width: 1.2; }
 .house-elevation .elevation-landscape { opacity: .4; }
-.house-elevation-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin: -6px 5% 0; padding-top: 14px; border-top: 1px solid var(--line); font: .63rem var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
 @media (max-width: 759px) {
   .house-art--elevation { width: 100%; }
-  .house-elevation-caption { font-size: .6rem; letter-spacing: .06em; }
 }
 
 /* Keep both phone controls visible beside the full company name. */
@@ -5356,7 +5354,6 @@ html.lightbox-open { overflow: hidden; }
   .two-col--whatwedo > .body { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 4; grid-column: 1; }
   .two-col--whatwedo > .home-cad-figure { grid-column: 2; grid-row: 3 / span 2; width: 100%; max-width: none; margin: 0; align-self: center; }
   .two-col--whatwedo .house-elevation { width: 100%; height: auto; }
-  .two-col--whatwedo .house-elevation-caption { margin: 0 5%; padding-top: 10px; }
 }
 @media (min-width: 1200px) {
   .two-col--whatwedo > .home-cad-figure { width: calc(100% + clamp(0px, calc(50vw - 560px), 80px)); }
