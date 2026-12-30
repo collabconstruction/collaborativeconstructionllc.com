@@ -5344,3 +5344,5 @@ html.lightbox-open { overflow: hidden; }
 #contact .contact-guidance > .contact-meeting-btn:hover { background: #293d5b; color: var(--paper); }
 #contact .contact-guidance > .contact-meeting-btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
 .gallery-commercial-intro { max-width: 620px; margin: 0 0 28px; padding: 20px 24px; background: var(--navy); color: var(--paper); border-left: 3px solid var(--brass); text-align: left; font: 1rem/1.65 var(--font-ui); }
+
+#contact .contact-guidance > .contact-meeting-btn { padding: 17px 29px; font-size: 1.1rem; min-height: 58px; }
