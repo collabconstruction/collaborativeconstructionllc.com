@@ -32,7 +32,7 @@ class PageTests(unittest.TestCase):
 
     def test_403_and_522_and_timeout_fail_the_page(self):
         for r_ in (resp(403), resp(522), resp(None, error='timed out')):
-            self.assertEqual(sh.check_page('/about/', fake({sh.APEX + '/about/': r_}))['status'], 'failed')
+            self.assertEqual(sh.check_page('/gallery/', fake({sh.APEX + '/gallery/': r_}))['status'], 'failed')
 
     def test_429_is_degraded_not_failed(self):
         self.assertEqual(sh.check_page('/', fake({sh.APEX + '/': resp(429)}))['status'], 'degraded')
@@ -42,8 +42,8 @@ class PageTests(unittest.TestCase):
 
 
 class WwwTests(unittest.TestCase):
-    url = sh.WWW + '/about/?monitor=1'
-    good = sh.APEX + '/about/?monitor=1'
+    url = sh.WWW + '/gallery/?monitor=1'
+    good = sh.APEX + '/gallery/?monitor=1'
 
     def test_301_to_apex_keeping_path_and_query_is_ok(self):
         r = sh.check_www(fetcher=fake({self.url: resp(301, {'Location': self.good}, '')}))
@@ -60,7 +60,7 @@ class WwwTests(unittest.TestCase):
     def test_redirect_that_drops_the_query_is_degraded_not_failed(self):
         """The redirect exists and sends visitors to the right page, just not perfectly —
         worth a warning, not worth failing the job over."""
-        r = sh.check_www(fetcher=fake({self.url: resp(301, {'Location': sh.APEX + '/about/'}, '')}))
+        r = sh.check_www(fetcher=fake({self.url: resp(301, {'Location': sh.APEX + '/gallery/'}, '')}))
         self.assertEqual(r['status'], 'degraded')
 
     def test_temporary_redirect_is_degraded_not_failed(self):
@@ -107,7 +107,7 @@ class RunTests(unittest.TestCase):
     def healthy(self):
         table = {sh.APEX + p: resp() for p in sh.PAGES}
         table.update({sh.APEX + p: resp(body='x') for p in sh.FILES + sh.ASSETS})
-        table[sh.WWW + '/about/?monitor=1'] = resp(301, {'Location': sh.APEX + '/about/?monitor=1'}, '')
+        table[sh.WWW + '/gallery/?monitor=1'] = resp(301, {'Location': sh.APEX + '/gallery/?monitor=1'}, '')
         table[('GET', sh.APEX + '/api/contact')] = resp(405, {'Allow': 'POST'}, '')
         return table
 
@@ -120,14 +120,14 @@ class RunTests(unittest.TestCase):
         """www breaking is now a known, previously-fixed regression, not a nice-to-have —
         it should fail the workflow and raise a GitHub ::error annotation, not just warn."""
         table = self.healthy()
-        table[sh.WWW + '/about/?monitor=1'] = resp(522, {}, '')
+        table[sh.WWW + '/gallery/?monitor=1'] = resp(522, {}, '')
         report = sh.build_report(sh.run_all(fake(table)))
         self.assertEqual(report['overall'], 'failed')
         self.assertTrue(any(a.startswith('::error') and 'www' in a for a in sh.github_annotations(report)))
 
     def test_www_wrong_location_alone_is_degraded_not_failed(self):
         table = self.healthy()
-        table[sh.WWW + '/about/?monitor=1'] = resp(301, {'Location': sh.APEX + '/about/'}, '')
+        table[sh.WWW + '/gallery/?monitor=1'] = resp(301, {'Location': sh.APEX + '/gallery/'}, '')
         report = sh.build_report(sh.run_all(fake(table)))
         self.assertEqual(report['overall'], 'degraded')
         self.assertTrue(any(a.startswith('::warning') and 'www' in a for a in sh.github_annotations(report)))

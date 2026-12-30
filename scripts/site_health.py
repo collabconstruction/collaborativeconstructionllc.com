@@ -33,7 +33,7 @@ USER_AGENT = "CollaborativeConstructionHealthMonitor/2.0"
 SLOW_MS = 4000
 
 PAGES = [
-    "/", "/about/", "/gallery/", "/schedule-consultation/", "/construction-advisory/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/",
+    "/", "/gallery/", "/schedule-consultation/", "/construction-advisory/", "/home-additions-cape-cod/", "/home-renovation-cape-cod/",
     "/custom-home-builder-cape-cod/",
 ]
 FILES = ["/robots.txt", "/sitemap.xml"]
@@ -119,7 +119,7 @@ def check_file(path, fetcher=fetch, base=APEX, required=True):
     return _result(f"file {path}", url, "ok", "ok", r)
 
 
-def check_www(path="/about/", query="?monitor=1", fetcher=fetch):
+def check_www(path="/gallery/", query="?monitor=1", fetcher=fetch):
     """www must answer with one permanent redirect to the same path and query on the apex.
 
     Genuine breakage (no redirect happening at all) fails the job: no response, a 5xx/522,
