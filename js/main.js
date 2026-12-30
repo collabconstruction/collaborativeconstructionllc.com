@@ -152,41 +152,88 @@
      dividers. One vocabulary, so a new component only has to pick the right
      attribute to join in.
   ---------------------------------------------------------------------- */
+  // One trigger owns each entrance, including words inside a moving box.
+  // A fling should never leave the visitor waiting for hidden content to catch up.
+  const createRevealController = () => {
+    const pending = new Map();
+    const active = new Map();
+    const supported = !prefersReduced && "IntersectionObserver" in window;
+    if (!supported) return { observe: (el, show) => show() };
+    const LOOKAHEAD = 64;
+    const FAST_SPEED = 1.6; // pixels per millisecond, independent of refresh rate
+    const FAST_HOLD = 180;
+    const ACTIVE_TIME = 900;
+    let lastY = window.scrollY;
+    let lastTime = performance.now();
+    let fastUntil = 0;
+    let queued = false;
+    const sampleScroll = () => {
+      const now = performance.now();
+      const distance = Math.abs(window.scrollY - lastY);
+      if (distance / Math.max(1, now - lastTime) > FAST_SPEED) fastUntil = now + FAST_HOLD;
+      lastY = window.scrollY;
+      lastTime = now;
+      return now < fastUntil;
+    };
+    const finish = (el, instant) => {
+      const show = pending.get(el);
+      if (!show) return;
+      pending.delete(el);
+      observer.unobserve(el);
+      if (instant) el.classList.add("reveal-instant");
+      show();
+      if (!instant) active.set(el, performance.now());
+    };
+    const observer = new IntersectionObserver(entries => {
+      const instant = sampleScroll();
+      entries.forEach(entry => { if (entry.isIntersecting) finish(entry.target, instant); });
+    }, { threshold: 0, rootMargin: `0px 0px ${LOOKAHEAD}px 0px` });
+    window.addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const fast = sampleScroll();
+        const now = performance.now();
+        // Read geometry together before changing classes; also catch large jumps
+        // whose observer notification has not been delivered yet.
+        const visible = fast ? [...pending.keys()].filter(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.bottom > 0 && rect.top < window.innerHeight + LOOKAHEAD;
+        }) : [];
+        active.forEach((started, el) => {
+          if (now - started > ACTIVE_TIME) active.delete(el);
+          else if (fast) { el.classList.add("reveal-instant"); active.delete(el); }
+        });
+        visible.forEach(el => finish(el, true));
+      });
+    }, { passive: true });
+    return { observe: (el, show) => { pending.set(el, show); observer.observe(el); } };
+  };
+  const revealController = createRevealController();
+  const nestedWordReveals = new Map();
   const processTimeline = $("[data-process]");
   if (processTimeline) {
     if (prefersReduced || !("IntersectionObserver" in window)) {
       processTimeline.classList.add("is-ready");
     } else {
-      processTimeline.classList.add("is-staged");
-      const processObserver = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          processTimeline.classList.add("is-ready");
-          processObserver.disconnect();
-        }
-      }, { threshold: .08, rootMargin: "0px 0px 35px 0px" });
-      processObserver.observe(processTimeline);
+      processTimeline.classList.add("is-staged", "is-individual");
+      $$(".process__step", processTimeline).forEach(step => {
+        revealController.observe(step, () => step.classList.add("is-step-in"));
+      });
     }
   }
-  // Give each content type a restrained entrance, shared across all routes.
   $$(".company-brand, .company-overview__copy").forEach(el => el.setAttribute("data-reveal", ""));
   const revealEls = $$("[data-reveal]");
   revealEls.forEach((el, index) => {
     el.dataset.motion = el.matches(".project, .service-card") ? "settle"
       : el.matches(".company-brand, figure, .figure") ? "soften"
       : index % 2 ? "right" : "left";
+    revealController.observe(el, () => {
+      el.classList.add("is-in");
+      nestedWordReveals.get(el)?.forEach(show => show());
+    });
   });
-  if (revealEls.length) {
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      revealEls.forEach(el => el.classList.add("is-in"));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
-      revealEls.forEach(el => io.observe(el));
-    }
-  }
 
   /* ----------------------------------------------------------------------
      Drawn elements: hairline rules and the topographic section dividers.
@@ -273,19 +320,17 @@
 
     const show = ({ words }) => words.forEach(w => w.classList.add("is-in"));
 
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      wrapped.forEach(show);
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          io.unobserve(entry.target);
-          const match = wrapped.find(w => w.el === entry.target);
-          if (match) show(match);
-        });
-      }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
-      wrapped.forEach(({ el }) => io.observe(el));
-    }
+    wrapped.forEach(item => {
+      const owner = item.el.parentElement.closest("[data-reveal]");
+      if (owner) {
+        owner.classList.add("reveal-has-words");
+        if (!nestedWordReveals.has(owner)) nestedWordReveals.set(owner, []);
+        nestedWordReveals.get(owner).push(() => show(item));
+        if (owner.classList.contains("is-in")) show(item);
+      } else {
+        revealController.observe(item.el, () => show(item));
+      }
+    });
   }
 
   /* ----------------------------------------------------------------------
