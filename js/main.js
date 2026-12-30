@@ -62,7 +62,9 @@
     group.addEventListener("focusout", (e) => {
       // activeElement may still be body while focus moves to a submenu link.
       // Closing here would hide that link before its click or Tab can finish.
-      if (!group.contains(e.relatedTarget)) setOpen(false);
+      // A touch tap can blur the trigger with no relatedTarget before the
+      // link receives its click. Outside clicks already close the menu below.
+      if (e.relatedTarget && !group.contains(e.relatedTarget)) setOpen(false);
     });
     document.addEventListener("click", (e) => {
       if (!group.contains(e.target)) setOpen(false);

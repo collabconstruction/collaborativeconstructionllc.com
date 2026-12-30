@@ -50,7 +50,8 @@ export default {
       ['/custom-home-builder-cape-cod', '/custom-home-builder-cape-cod/'], ['/custom-home-builder-cape-cod.html', '/custom-home-builder-cape-cod/'],
       ['/home-additions-cape-cod', '/home-additions-cape-cod/'], ['/home-additions-cape-cod.html', '/home-additions-cape-cod/'],
       ['/home-renovation-cape-cod', '/home-renovation-cape-cod/'], ['/home-renovation-cape-cod.html', '/home-renovation-cape-cod/'],
-      ['/general-contractor-falmouth-ma', '/general-contractor-falmouth-ma/'], ['/general-contractor-falmouth-ma.html', '/general-contractor-falmouth-ma/'],
+      ['/general-contractor-falmouth-ma', '/'], ['/general-contractor-falmouth-ma.html', '/'],
+      ['/general-contractor-falmouth-ma/', '/'], ['/general-contractor-falmouth-ma/index.html', '/'],
     ]);
     if (LEGACY_REDIRECTS.has(url.pathname)) {
       return Response.redirect(`${url.origin}${LEGACY_REDIRECTS.get(url.pathname)}${url.search}`, 301);

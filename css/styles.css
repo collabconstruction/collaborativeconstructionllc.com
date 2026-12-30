@@ -5358,3 +5358,13 @@ html.lightbox-open { overflow: hidden; }
 @media (min-width: 1200px) {
   .two-col--whatwedo > .home-cad-figure { width: calc(100% + clamp(0px, calc(50vw - 560px), 80px)); }
 }
+
+/* Keep the complete mobile company name on one line beside both controls. */
+@media (max-width: 600px) {
+  .site-header .header-inner { gap: 10px; }
+  .site-header .brand { flex: 1 1 auto; min-width: 0; }
+  .site-header .brand .logo { width: 34px; height: 34px; }
+  .site-header .brand-text { width: auto; min-width: 0; align-items: flex-start; }
+  .site-header .brand-wm { white-space: nowrap; max-width: none; font-size: clamp(.735rem, calc(7.8vw - 13.2px), 1.75rem); line-height: 1.15; }
+  .site-header .brand-tag { font-size: .4rem; letter-spacing: .07em; }
+}
