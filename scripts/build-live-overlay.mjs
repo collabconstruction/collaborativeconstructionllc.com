@@ -39,6 +39,9 @@ const OVERLAY = [
   // file is new to the repo, so it cannot be recovered from the live crawl.
   "css/consultation.css",
   "js/main.js",
+  "js/analytics.js",
+  "js/intake-context.js",
+  "js/turnstile-lifecycle.js",
   "js/gallery.js",
   "js/lightbox.js",
   "assets/img/swirls",
