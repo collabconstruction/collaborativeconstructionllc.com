@@ -27,7 +27,7 @@ import { FACEBOOK_NOW, FACEBOOK_OLD, FORBIDDEN_FILES } from "./lib/release-lib.m
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "_deploy");
-const BUILT_FILES = ["index.html", "about/index.html", "gallery/index.html", "construction-advisory/index.html", "schedule-consultation/index.html", "general-contractor-falmouth-ma/index.html", "home-additions-cape-cod/index.html", "adu-builder-cape-cod/index.html", "home-renovation-cape-cod/index.html", "custom-home-builder-cape-cod/index.html", "llms.txt", "robots.txt", "sitemap.xml"];
+const BUILT_FILES = ["index.html", "about/index.html", "gallery/index.html", "construction-advisory/index.html", "schedule-consultation/index.html", "home-additions-cape-cod/index.html", "adu-builder-cape-cod/index.html", "home-renovation-cape-cod/index.html", "custom-home-builder-cape-cod/index.html", "llms.txt", "robots.txt", "sitemap.xml"];
 const siteArg = process.argv.indexOf("--site");
 const SITE = (siteArg > -1 ? process.argv[siteArg + 1] : "https://collaborativeconstructionllc.com").replace(/\/$/, "");
 const HOST = new URL(SITE).host;
@@ -175,6 +175,10 @@ async function main() {
     }
     console.log(`Overlaid every page, llms.txt and robots.txt from this branch's build, plus ${copiedNew} project photo file(s) new to this branch.`);
   }
+
+  // Retired pages must not survive the copy-live overlay.
+  await rm(join(OUT, "general-contractor-falmouth-ma"), { recursive: true, force: true });
+  await rm(join(OUT, "general-contractor-falmouth-ma.html"), { force: true });
 
   // Checks only, no edits. Every page in _deploy comes from this repo's build (or the live copy for
   // other files), and the build already carries the approved hero photos and social links. If the

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const servicePages = ['adu-builder-cape-cod', 'home-additions-cape-cod', 'home-renovation-cape-cod', 'custom-home-builder-cape-cod', 'general-contractor-falmouth-ma'];
+const servicePages = ['adu-builder-cape-cod', 'home-additions-cape-cod', 'home-renovation-cape-cod', 'custom-home-builder-cape-cod'];
 
 test('every check mark on the remaining service-checks pages is different, so the pages do not read as copies', () => {
   const checksPages = servicePages.filter((dir) => dir !== 'home-additions-cape-cod' && dir !== 'home-renovation-cape-cod');

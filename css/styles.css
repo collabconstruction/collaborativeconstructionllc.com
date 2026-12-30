@@ -5329,3 +5329,11 @@ html.lightbox-open { overflow: hidden; }
   .home-project-care { padding: 24px; font-size: 1.3rem; }
   #contact .contact-info.contact-guidance { padding: 20px; }
 }
+
+/* Navy and brass review: a statement panel and compact, ornamental guidance. */
+.home-project-care { background: var(--navy); color: var(--paper); border-color: var(--brass); border-left-width: 3px; box-shadow: 0 8px 24px rgba(20,35,57,.08); }
+#contact .contact-info.contact-guidance { position: relative; padding: 24px 30px; gap: 10px; border: 1px solid var(--brass); }
+#contact .contact-guidance__ornament { display: block; color: var(--brass); font-size: 1.5rem; line-height: 1; }
+#contact .contact-guidance h3 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); color: var(--paper); }
+#contact .contact-guidance > .lede { max-width: 720px; color: var(--paper); opacity: .9; }
+@media (max-width: 600px) { #contact .contact-info.contact-guidance { padding: 22px; } }

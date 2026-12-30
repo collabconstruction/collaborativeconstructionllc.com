@@ -97,3 +97,12 @@ Use the prepared `_deploy` overlay, preserve all bindings and excluded assets,
 and verify the active Worker version and changed live content after deployment.
 Record the previous version for an owner-authorized rollback. A branch push or
 draft PR is not a production deployment.
+
+## December 29 owner revisions
+
+- Retain the compact contact guidance, with a brass ornament and display heading.
+- Use navy and brass for the larger project-care statement.
+- Replace all four process steps with the owner-approved homeowner-focused copy.
+- Replace the Additions deck gallery with three Residential Exterior photographs.
+- Retire the General Contractor Falmouth page and its footer link. The local canonical URL returns 404; legacy aliases continue to canonicalize to that unavailable URL. Remove it from current health/release page lists and structured-data fixtures. The overlay explicitly removes any crawled live copy, and release verification forbids the retired HTML files.
+- Full suite: 197 passing tests in the space-free validation checkout. Build and release verifier pass across nine pages. Desktop and 390px browser layout checked. Production remains unchanged pending release approval.
