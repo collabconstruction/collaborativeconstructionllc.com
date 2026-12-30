@@ -21,7 +21,13 @@ test('moving focus into a service link does not hide it before pointer or keyboa
   const s=setup();s.open();s.handlers.focusout({relatedTarget:s.link});assert.equal(s.trigger.expanded,'true');
 });
 test('leaving the group, an outside click and Escape still close the Services menu',()=>{
-  for(const target of [{},null]){const s=setup();s.open();s.handlers.focusout({relatedTarget:target});assert.equal(s.trigger.expanded,'false');}
+  for(const target of [{}]){const s=setup();s.open();s.handlers.focusout({relatedTarget:target});assert.equal(s.trigger.expanded,'false');}
   const outside=setup();outside.open();outside.outside.click({target:{}});assert.equal(outside.trigger.expanded,'false');
   const escape=setup();escape.open();escape.handlers.keydown({key:'Escape'});assert.equal(escape.trigger.expanded,'false');assert.equal(escape.trigger.focused,true);
+});
+
+test('a touch blur with no next focus target keeps the service link available until the click',()=>{
+  const s=setup();s.open();s.handlers.focusout({relatedTarget:null});assert.equal(s.trigger.expanded,'true');
+  s.outside.click({target:s.link});assert.equal(s.trigger.expanded,'true');
+  s.outside.click({target:{}});assert.equal(s.trigger.expanded,'false');
 });
