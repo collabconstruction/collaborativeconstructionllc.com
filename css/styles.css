@@ -5305,8 +5305,17 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* Homepage: direct consultation booking alongside the existing inquiry form. */
-#contact .contact-booking-option { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 18px; margin: 22px auto 0; }
+#contact .contact-booking-option { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 24px auto 0; }
 #contact .contact-booking-option .btn { flex-shrink: 0; }
-#contact .contact-booking-note { margin: 0; max-width: 410px; font-size: 0.875rem; line-height: 1.55; text-align: left; color: var(--muted); }
+#contact .contact-booking-note { margin: 0; max-width: 560px; font-family: var(--font-ui); font-size: 1rem; font-weight: 400; line-height: 1.65; text-align: center; color: var(--muted); }
 #contact .contact-booking-option .btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
 @media (max-width: 600px) { #contact .contact-booking-option { flex-direction: column; gap: 10px; } #contact .contact-booking-note { text-align: center; } }
+
+/* Owner review: readable phone branding and a quiet close to the process. */
+.home-project-care { max-width: 790px; margin: 36px auto 0; padding: 24px 0 0; border-top: 1px solid var(--line); color: var(--body); font: 1.05rem/1.8 var(--font-ui); text-align: center; }
+@media (max-width: 600px) {
+  .site-header .brand-text { min-width: 0; width: clamp(112px, calc(100vw - 210px), 180px); }
+  .site-header .brand-wm { display: block; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 4.8vw, 1.35rem); line-height: 1.12; }
+  .site-header .brand-tag { font-size: .43rem; letter-spacing: .08em; }
+  .home-project-care { margin-top: 26px; font-size: 1rem; text-align: left; }
+}
