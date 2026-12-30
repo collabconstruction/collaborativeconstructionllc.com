@@ -5319,3 +5319,13 @@ html.lightbox-open { overflow: hidden; }
   .site-header .brand-tag { font-size: .43rem; letter-spacing: .08em; }
   .home-project-care { margin-top: 26px; font-size: 1rem; text-align: left; }
 }
+
+/* A compact inquiry reminder and a stronger workmanship statement. */
+#contact .contact-info.contact-guidance { padding: 22px 28px; gap: 10px; }
+#contact .contact-guidance h3 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.65rem); }
+#contact .contact-guidance > .lede { margin: 0 auto; max-width: 760px; font: 1rem/1.65 var(--font-ui); }
+.home-project-care { max-width: 940px; padding: 30px 38px; border: 1px solid var(--line); border-left: 3px solid var(--brass); background: var(--white); color: var(--navy); font: clamp(1.25rem, 2vw, 1.65rem)/1.65 var(--font-display); text-align: left; }
+@media (max-width: 600px) {
+  .home-project-care { padding: 24px; font-size: 1.3rem; }
+  #contact .contact-info.contact-guidance { padding: 20px; }
+}
