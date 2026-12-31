@@ -6,7 +6,7 @@
   "shortName": "Collaborative Construction",
   "url": "https://collaborativeconstructionllc.com",
   "tagline": "Experience, Quality, Trust",
-  "description": "Residential construction, additions, renovation and independent project oversight.",
+  "description": "General contractor based in East Falmouth, MA, specializing in custom homes, additions and renovations throughout Cape Cod and the South Shore.",
   "footerBlurb": "Residential construction, renovations and independent project oversight.",
 
   "email": "contact@collaborativeconstructionllc.com",
@@ -25,9 +25,9 @@
     "display": "16 Terry Lou Ave, East Falmouth, MA 02536"
   },
 
-  "_serviceAreaComment": "Wesleigh has not yet resolved the service-area question. 4 of 7 portfolio projects (Belmont, Newton, Carlisle, Dudley) sit outside the areas claimed below. See docs and the plan checklist. Changing this array changes the areaServed schema, the footer, and the location pages together.",
+  "_serviceAreaComment": "The owner confirmed Cape Cod and the South Shore for the homepage and SEO update on December 30, 2026. Portfolio locations outside these areas describe historical projects, not additional service-area promises.",
   "_areaServedDisplay": "Prose form for llms.txt and page copy. areaServed below is the discrete list schema.org needs as AdministrativeArea nodes; keep the two in agreement.",
-  "areaServedDisplay": "Cape Cod and the Islands, and the South Shore of Massachusetts.",
+  "areaServedDisplay": "Cape Cod and the South Shore of Massachusetts.",
   "areaServed": [
     "Cape Cod, Massachusetts",
     "South Shore, Massachusetts"
@@ -71,6 +71,7 @@
     "logoHeader": "/assets/logo-header.png",
     "badge": "/assets/c-icon.png",
     "share": "/assets/img/belmont-hero.jpg",
+    "shareAlt": "Cedar-clad modern residence with large windows",
     "shareWidth": 1280,
     "shareHeight": 837
   }

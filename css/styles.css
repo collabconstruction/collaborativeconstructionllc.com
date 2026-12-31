@@ -5436,3 +5436,7 @@ html.lightbox-open { overflow: hidden; }
   .process.is-individual .process__step.is-step-in { animation-delay: 0s; }
   .process.is-individual .process__step.is-step-in::before { animation-name: processLineVertical; }
 }
+
+/* Keep this short CTA on the same line before, during and after word reveal.
+   Safari may otherwise rebalance its transformed inline word spans. */
+.svc-cta h2[data-reveal-words] { white-space: nowrap; text-wrap: nowrap; }

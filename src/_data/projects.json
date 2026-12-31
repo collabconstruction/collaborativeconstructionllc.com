@@ -1,5 +1,6 @@
 {
   "_comment": [
+    "Owner update December 30, 2026: only Residential Exterior (Falmouth), Deck and Railings (Falmouth), and Porches and Upper Balcony (Mashpee) have confirmed locations. All other location fields intentionally remain blank; do not infer towns from legacy asset filenames or earlier notes.",
     "Gallery projects, moved out of src/gallery.njk so the seven entries are",
     "labelled by one template instead of seven hand-maintained copies.",
     "",
@@ -43,7 +44,7 @@
       "title": "Custom Residence",
       "type": "custom-homes",
       "category": "Residential",
-      "location": "Belmont, MA",
+      "location": "",
       "shows": "Exterior and site, living room, hallway, bath, stair, and kitchen.",
       "images": [
         {
@@ -109,7 +110,7 @@
       "title": "Commercial Dispensary",
       "type": "commercial",
       "category": "Commercial",
-      "location": "Dudley, MA",
+      "location": "",
       "shows": "Retail floor, lobby, and express pick-up.",
       "images": [
         {
@@ -134,39 +135,39 @@
       "type": "decks-and-railings",
       "category": "Residential",
       "location": "Falmouth, MA",
-      "shows": "Front and side exteriors, entry walkway, deck, and gazebo.",
+      "shows": "Falmouth, MA. Front and side exteriors, entry walkway, deck, and gazebo.",
       "images": [
         {
           "src": "/assets/img/residential-1.jpg",
-          "alt": "Front exterior with driveway and attached garage",
+          "alt": "Front exterior with driveway and attached garage in Falmouth, MA",
           "w": 1024,
           "h": 768,
           "widths": [160, 480, 768, 1024]
         },
         {
           "src": "/assets/img/residential-2.jpg",
-          "alt": "Front entry with custom paver walkway and porch",
+          "alt": "Front entry with custom paver walkway and porch in Falmouth, MA",
           "w": 1024,
           "h": 768,
           "widths": [160, 480, 768, 1024]
         },
         {
           "src": "/assets/img/residential-3.jpg",
-          "alt": "Side exterior with back deck and custom gazebo",
+          "alt": "Side exterior with back deck and custom gazebo in Falmouth, MA",
           "w": 1024,
           "h": 768,
           "widths": [160, 480, 768, 1024]
         },
         {
           "src": "/assets/img/residential-4.jpg",
-          "alt": "Composite back deck with custom railing and lighting",
+          "alt": "Composite back deck with custom railing and lighting in Falmouth, MA",
           "w": 1024,
           "h": 768,
           "widths": [160, 480, 768, 1024]
         },
         {
           "src": "/assets/img/residential-5.jpg",
-          "alt": "Spacious back deck featuring a shaded gazebo area",
+          "alt": "Spacious back deck featuring a shaded gazebo area in Falmouth, MA",
           "w": 1024,
           "h": 768,
           "widths": [160, 480, 768, 1024]
@@ -178,7 +179,7 @@
       "title": "Modern Kitchen",
       "type": "kitchen-remodels",
       "category": "Residential",
-      "location": "Carlisle, MA",
+      "location": "",
       "shows": "Kitchen with island and a river view.",
       "images": [
         {
@@ -195,7 +196,7 @@
       "title": "Modern Bath Remodel",
       "type": "bath-remodels",
       "category": "Residential",
-      "location": "Carlisle, MA",
+      "location": "",
       "shows": "Soaking tub, glass shower, and double vanity.",
       "images": [
         {
@@ -240,7 +241,7 @@
       "title": "Custom Deck and Pool",
       "type": "pool-projects",
       "category": "Residential",
-      "location": "Concord, MA",
+      "location": "",
       "shows": "",
       "images": [
         {
@@ -264,12 +265,12 @@
       "title": "Lovell Dormitory",
       "type": "commercial",
       "category": "Commercial",
-      "location": "Rockland, MA",
+      "location": "",
       "shows": "Front and rear elevations, café and dining commons, recreation room.",
       "images": [
         {
           "src": "/assets/img/Lovell_dorm.jpg",
-          "alt": "Lovell Dormitory, a completed 50,000 SF residence hall",
+          "alt": "Exterior of Lovell Dormitory",
           "w": 1920,
           "h": 896,
           "widths": [160, 480, 768, 1024, 1440, 1920]
@@ -309,7 +310,7 @@
       "title": "CubeSmart Self Storage",
       "type": "commercial",
       "category": "Commercial",
-      "location": "Hingham, MA",
+      "location": "",
       "shows": "Street-front exterior, storage corridors, and leasing office.",
       "images": [
         {
@@ -340,26 +341,26 @@
       "title": "Deck and Railings",
       "type": "decks-and-railings",
       "category": "Residential",
-      "location": "New Seabury, MA",
-      "shows": "",
+      "location": "Falmouth, MA",
+      "shows": "Falmouth, MA. Deck, railing and lighting details.",
       "images": [
         {
           "src": "/assets/img/new-seabury-deck-1.jpg",
-          "alt": "Deck and black railings beside the shingled home",
+          "alt": "Deck and black railings beside the shingled home in Falmouth, MA",
           "w": 640,
           "h": 480,
           "widths": [160, 480, 640]
         },
         {
           "src": "/assets/img/new-seabury-deck-2.jpg",
-          "alt": "Deck steps and railing details",
+          "alt": "Deck steps and railing details in Falmouth, MA",
           "w": 640,
           "h": 480,
           "widths": [160, 480, 640]
         },
         {
           "src": "/assets/img/new-seabury-deck-5.jpg",
-          "alt": "Deck lighting after dark",
+          "alt": "Deck lighting after dark in Falmouth, MA",
           "w": 480,
           "h": 640,
           "widths": [160, 480]
@@ -371,19 +372,19 @@
       "title": "Porches and Upper Balcony",
       "type": "decks-and-railings",
       "category": "Residential",
-      "location": "Monomoscoy Island, MA",
-      "shows": "",
+      "location": "Mashpee, MA",
+      "shows": "Mashpee, MA. Covered porch and upper balcony.",
       "images": [
         {
           "src": "/assets/img/monomoscoy-porches-3.jpg",
-          "alt": "Porch exterior and upper railing",
+          "alt": "Porch exterior and upper railing in Mashpee, MA",
           "w": 2048,
           "h": 1536,
           "widths": [160, 480, 768, 1024, 1440, 1920, 2048]
         },
         {
           "src": "/assets/img/monomoscoy-porches-2.jpg",
-          "alt": "Covered porch across the front of the home",
+          "alt": "Covered porch across the front of the home in Mashpee, MA",
           "w": 640,
           "h": 480,
           "widths": [160, 480, 640]
@@ -512,7 +513,7 @@
       "title": "Fieldstone Kitchen",
       "type": "kitchen-remodels",
       "category": "Residential",
-      "location": "Concord, MA",
+      "location": "",
       "footerThumb": {
         "src": "/assets/img/carlisle-residence-1.jpg",
         "alt": "Fieldstone kitchen with island, wood beams and large windows",
