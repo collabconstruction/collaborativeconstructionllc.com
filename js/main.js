@@ -159,6 +159,10 @@
     if (prefersReduced || !("IntersectionObserver" in window)) {
       return { observe: (el, show) => show() };
     }
+    // A font swap can change line breaks halfway through an entrance. Register
+    // targets only after font loading and its layout pass have settled. Keep
+    // observing after a failed font load too: fallback text must remain usable.
+    let typographyReady = !document.fonts;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -171,7 +175,15 @@
     // Begin just inside the viewport so the entrance remains visible, including
     // during a quick scroll. There is no velocity switch or mid-flight reset.
     }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
-    return { observe: (el, show) => { pending.set(el, show); observer.observe(el); } };
+    const start = () => {
+      typographyReady = true;
+      pending.forEach((show, el) => observer.observe(el));
+    };
+    if (document.fonts) document.fonts.ready.then(start, start);
+    return { observe: (el, show) => {
+      pending.set(el, show);
+      if (typographyReady) observer.observe(el);
+    } };
   };
   const revealController = createRevealController();
   const nestedWordReveals = new Map();
