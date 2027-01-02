@@ -590,6 +590,11 @@ blockquote {
 }
 
 /* Word-by-word headline reveal. JS wraps each word in .rw-word. */
+[data-reveal-words] {
+  /* Use the same natural line breaks before wrapping and throughout the rise.
+     Balanced wrapping can be recalculated around transformed inline words. */
+  text-wrap: wrap;
+}
 .rw-word,
 .motto-word {
   display: inline-block;
@@ -3864,6 +3869,10 @@ figure {
 .service-page .section { padding-block: clamp(36px, 5vw, 70px); }
 .service-page .section-head { margin-bottom: 28px; }
 .service-page .section-head .rule { display: none; }
+.service-page .two-col { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) {
+  .service-page .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .service-introduction { background: var(--white); }
 .scope-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .scope-grid--2 { grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: center; }

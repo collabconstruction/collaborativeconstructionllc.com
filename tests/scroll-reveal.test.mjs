@@ -9,7 +9,7 @@ function element(top=100, bottom=300) {
   const classes = new Set();
   return {classes, getAttribute:()=>null, classList:{add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)}, getBoundingClientRect:()=>({top,bottom})};
 }
-function setup(reduced=false, supported=true) {
+function setup(reduced=false, supported=true, fonts) {
   const listeners={}, frames=[], observers=[];
   let now=0;
   class Observer {
@@ -20,7 +20,7 @@ function setup(reduced=false, supported=true) {
   }
   const window={scrollY:0,innerHeight:800,addEventListener:(name,fn)=>listeners[name]=fn};
   if(supported) window.IntersectionObserver=Observer;
-  const context=vm.createContext({window,performance:{now:()=>now},prefersReduced:reduced,IntersectionObserver:Observer,requestAnimationFrame:fn=>frames.push(fn)});
+  const context=vm.createContext({window,document:{fonts},performance:{now:()=>now},prefersReduced:reduced,IntersectionObserver:Observer,requestAnimationFrame:fn=>frames.push(fn)});
   vm.runInContext(controllerCode+'\nthis.controller=createRevealController();',context);
   return {context,controller:context.controller,get observer(){return observers.at(-1);},scroll(y,time){window.scrollY=y;now=time;listeners.scroll?.();},flush(){while(frames.length)frames.shift()();},clock(time){now=time;},listeners,frames};
 }
@@ -28,6 +28,27 @@ test('normal scrolling plays a one-time entrance and never restarts it',()=>{
   const s=setup(),el=element();let count=0;s.controller.observe(el,()=>count++);
   s.scroll(10,50);s.flush();s.observer.enter(el);s.observer.enter(el);
   assert.equal(count,1);assert.equal(el.classes.has('reveal-instant'),false);assert.equal(s.observer.targets.has(el),false);
+});
+
+test('an entrance waits for slow fonts and reveals once after layout settles',async()=>{
+  let resolveFonts;
+  const ready=new Promise(resolve=>{resolveFonts=resolve;});
+  const s=setup(false,true,{ready}),el=element();let count=0;
+  s.controller.observe(el,()=>count++);
+  assert.equal(s.observer.targets.size,0,'text cannot enter while font metrics can still change');
+  resolveFonts();await ready;
+  assert.ok(s.observer.targets.has(el));
+  s.observer.enter(el);s.observer.enter(el);assert.equal(count,1);
+  const later=element();s.controller.observe(later,()=>{});assert.ok(s.observer.targets.has(later));
+});
+
+test('failed fonts still allow fallback text to enter and reduced motion never waits',async()=>{
+  const ready=Promise.reject(new Error('synthetic font failure'));
+  const s=setup(false,true,{ready}),el=element();let shown=false;
+  s.controller.observe(el,()=>shown=true);await ready.catch(()=>{});
+  assert.ok(s.observer.targets.has(el));s.observer.enter(el);assert.ok(shown);
+  const reduced=setup(true,true,{ready:new Promise(()=>{})});let immediate=false;
+  reduced.controller.observe(element(),()=>immediate=true);assert.ok(immediate);
 });
 test('a fast fling does not cancel active entrances or bypass the next entrance',()=>{
   const s=setup(),active=element(),visible=element(),far=element(1600,1800);let seen=[];
